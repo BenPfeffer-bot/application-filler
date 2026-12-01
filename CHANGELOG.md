@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-12-01)
+
+### Changed
+- The field list's buttons (Fill whole form, Undo, Insert, Draft an answer) work again with Enter and Space, on a button you reached with Tab, with the same visibility checks as a click. If the page moves the focus away and back, nothing stays selected.
+- The subscription mode is marked unofficial in Settings and the README: Anthropic's terms ask apps like this one to use an API key, so it may stop working. The API key is the recommended way.
+- The "Don't send anything to Claude" switch sits on one line with its label.
+- The README links to the privacy policy: https://benpfeffer-bot.github.io/application-filler/
+
 ## Unreleased
 
 ### Added

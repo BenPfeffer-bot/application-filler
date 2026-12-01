@@ -459,6 +459,108 @@ try {
     check(!answered.bareNone && !answered.bareEmpty, "a frame loaded with no nonce takes no port", answered);
     check(answered.own && !answered.after, "the frame takes one port, with its own nonce", answered);
   }
+  // ---- Keys: Enter or Space on a button of the list the candidate tabbed to acts like its click, under the same guards. ----
+  await send({ type: "af:saveSettings", noClaude: true }); // Fill whole form below matches locally; nothing can go to Claude
+  const FILL = "Fill whole form";
+  const keysPage = async () => {
+    const p = await ctx.newPage();
+    await p.goto(`${base}/keys.html`, { waitUntil: "load" });
+    await sleep(1200);
+    await p.click("#mail");
+    await listText(p, "canary.private");
+    return p;
+  };
+  /** The button focused in the list's frame (its text), or the tag of whatever else is. */
+  const inList = (p: Page) => listFrame(p)!.evaluate(() => (document.activeElement?.tagName === "BUTTON" ? document.activeElement.textContent : document.activeElement?.tagName) ?? "");
+  /** Tabs out of the field into the list and on to Fill whole form; how many Tabs it took (0: never got there). */
+  const tabToFill = async (p: Page) => {
+    for (let n = 1; n <= 12; n++) {
+      await p.keyboard.press("Tab");
+      if ((await inList(p)) === FILL) return n;
+    }
+    return 0;
+  };
+  const keysValues = (p: Page) => p.evaluate(() => window.values());
+  let tabs = 0;
+  // Controls: Tab from the last field into the list, on to Fill whole form; Enter (or Space) once the card has been in view 500 ms fills.
+  for (const k of ["Enter", "Space"]) {
+    const p = await keysPage();
+    await sleep(700);
+    tabs = await tabToFill(p);
+    check(tabs > 0, `Tab from the last field goes into the list and on to ${FILL}`, tabs);
+    await p.keyboard.press(k);
+    await sleep(2000);
+    const v = await keysValues(p);
+    check(v.first === "Canary", `${k} on ${FILL}, tabbed to, fills the form`, v);
+    await p.close();
+  }
+  // The page hides the card (opacity 0, or a cover) once the candidate is on the button: Enter fills nothing.
+  for (const how of ["opacity", "cover"]) {
+    const p = await keysPage();
+    await sleep(700);
+    await tabToFill(p);
+    await p.evaluate((h) => window.hide(h), how);
+    await sleep(400);
+    await p.keyboard.press("Enter");
+    await sleep(1500);
+    const v = await keysValues(p);
+    check(!v.first, `Enter on ${FILL} with the list hidden by ${how} fills nothing`, v);
+    await p.close();
+  }
+  // The candidate clicks elsewhere in the page (the list stays as it is); the page focuses the list's frame again (iframe.focus()): Enter or Space fills nothing.
+  {
+    const p = await keysPage();
+    await sleep(700);
+    const reached = await tabToFill(p);
+    await p.click("h1");
+    await sleep(300);
+    const frameEl = await listFrame(p)!.frameElement();
+    await frameEl.evaluate((f) => (f as HTMLIFrameElement).focus());
+    await sleep(700);
+    const where = { reached, page: await p.evaluate(() => document.activeElement?.id), list: await inList(p) };
+    await p.keyboard.press("Enter");
+    await p.keyboard.press("Space");
+    await sleep(1500);
+    const v = await keysValues(p);
+    const still = await listText(p, "canary.private");
+    check(reached > 0 && where.page === "application-filler-suggest" && where.list !== FILL, "the frame the page focuses again has no button focused", where);
+    check(!v.first && still.includes("canary.private"), "Enter and Space in the frame the page focused fill nothing, and the list stays open", { v, still: still.slice(0, 40) });
+    await p.close();
+  }
+  // The page takes the candidate's Tab out of the field and focuses the list's frame itself (iframe.focus() in its keydown):
+  // the Tab's keyup comes to the frame's body, nothing is armed, and Enter or Space fills nothing.
+  {
+    const p = await keysPage();
+    await sleep(700);
+    const frameEl = await listFrame(p)!.frameElement();
+    await frameEl.evaluate((f) => (window as unknown as { stealTab(f: Node): void }).stealTab(f));
+    await p.keyboard.press("Tab");
+    await sleep(300);
+    const where = { page: await p.evaluate(() => document.activeElement?.id), list: await inList(p) };
+    await p.keyboard.press("Enter");
+    await p.keyboard.press("Space");
+    await sleep(1500);
+    const v = await keysValues(p);
+    const still = await listText(p, "canary.private");
+    check(where.page === "application-filler-suggest" && where.list === "BODY", "a Tab the page turns into iframe.focus() lands on the frame's body", where);
+    check(!v.first && still.includes("canary.private"), "Enter and Space after that Tab fill nothing, and the list stays open", { v, still: still.slice(0, 40) });
+    await p.close();
+  }
+  // An Enter right after the list appears fills nothing; the same Enter after 500 ms fills.
+  {
+    const p = await keysPage();
+    for (let i = 0; i < tabs; i++) await p.keyboard.press("Tab");
+    await p.keyboard.press("Enter");
+    await sleep(1000);
+    const early = await keysValues(p);
+    const on = await inList(p);
+    check(!early.first && on === FILL, `an Enter on ${FILL} right after the list appears fills nothing`, { early, on });
+    await p.keyboard.press("Enter");
+    await sleep(2000);
+    const v = await keysValues(p);
+    check(v.first === "Canary", "the same Enter after 500 ms fills", v);
+    await p.close();
+  }
 } finally {
   await ctx.close();
   server.close();

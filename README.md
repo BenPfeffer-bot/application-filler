@@ -23,7 +23,7 @@ A Chrome extension that fills job application forms from your CV. You upload you
 - Node.js 20+ and npm
 - One way to reach Claude:
   - **An Anthropic API key (default):** billed to API credits in the Claude Console.
-  - **Your Claude subscription:** [Claude Code](https://claude.com/claude-code) installed and logged in on this computer. Requests count against your plan's usage limits; no API credits.
+  - **Your Claude subscription (unofficial):** [Claude Code](https://claude.com/claude-code) installed and logged in on this computer. Requests count against your plan's usage limits; no API credits. See the note below before you choose it.
 
 ## Install from a release
 
@@ -46,7 +46,9 @@ Using Edge? A Microsoft Edge Add-ons listing is on its way; until then, use the 
 
 ### Optional: use your Claude subscription (macOS and Linux)
 
-You can skip this and use an Anthropic API key instead (Settings → **Anthropic API key**).
+You can skip this and use an Anthropic API key instead (Settings → **Anthropic API key**), which is the recommended way.
+
+**Unofficial mode.** Anthropic's [Claude Code terms](https://code.claude.com/docs/en/legal-and-compliance) ask apps that use Claude to authenticate with an API key, and don't permit routing requests through subscription plans on users' behalf. This mode runs the official Claude Code program under your own login, on your own computer, for your own use only, and the extension never sees your login. It is not endorsed by Anthropic and may stop working, or put your Claude account at risk, if Anthropic enforces those terms. Use it at your own risk; the API key is the supported way.
 
 The subscription mode needs a small helper on your computer, installed with one Terminal command. You need:
 
@@ -105,6 +107,7 @@ A Chrome extension can't start programs, so `npm run install-host` registers a s
 - The review panel and field card are closed to the job site's scripts and only react to your own clicks.
 - Settings has an **Activity** list of what was shared and where (CVs read, pages filled, drafts written), kept only in this browser and clearable.
 - There is no Application Filler server and no analytics. Fonts and icons ship with the extension.
+- Full privacy policy: https://benpfeffer-bot.github.io/application-filler/
 - The extension has no access to any website at install. It asks for a site, and for the common applicant tracking systems, when you click Fill or turn the field list on for that site in the popup; turning the list off gives the access back. Without that access, Fill still fills the page itself. On sites where the list runs, it holds no profile data in the page: each click into a blank field asks for that one field's values.
 
 ## Development

@@ -1,6 +1,6 @@
 {
   "name": "application-filler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Chrome extension that fills job applications from your CV",
   "scripts": {
     "build": "node scripts/build.mjs",

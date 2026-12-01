@@ -5,7 +5,9 @@
  * fully visible (IntersectionObserver v2: not transparent, filtered, transformed or covered),
  * so a page can't hide the list and steer a click onto it. A click counts only when it was pressed
  * and released on the same row or button; it carries the press's time, so the content script can
- * tell whether the card had been in view long enough before it (STEADY_MS).
+ * tell whether the card had been in view long enough before it (STEADY_MS). Enter or Space is a press
+ * too, on a button the candidate's own Tab put the focus on since the frame last had the focus: when
+ * the frame loses the focus it drops it, so a page that focuses the frame again lands on nothing.
  *
  * The frame takes its port only with the nonce of its own URL's fragment (set by the content
  * script, unreadable to the page) and never writes to its parent.
@@ -44,21 +46,47 @@ try {
 
 /** The row or button a trusted press, and the click it ends in, landed on. */
 const control = (t: EventTarget | null) => (t instanceof Element ? t.closest('[role="option"], button') : null);
-let press: { on: Element | null; at: number } | null = null;
+/** `key`: pressed with Enter or Space, so the click has no point of its own. */
+let press: { on: Element | null; at: number; key: boolean } | null = null;
 let clicked: Element | null = null;
-document.addEventListener("pointerdown", (e) => (press = e.isTrusted ? { on: control(e.target), at: Date.now() } : null), true);
+/** The button the candidate's own Tab (or Shift+Tab) put the focus on since the frame last had the focus. */
+let tabbed: Element | null = null;
+document.addEventListener("pointerdown", (e) => (press = e.isTrusted ? { on: control(e.target), at: Date.now(), key: false } : null), true);
 document.addEventListener("click", (e) => (clicked = e.isTrusted ? control(e.target) : null), true);
+// A Tab's keyup comes to where its focus landed, in the frame or from the page into it.
+document.addEventListener("keyup", (e) => e.isTrusted && e.key === "Tab" && (tabbed = control(e.target)), true);
+document.addEventListener(
+  "keydown",
+  (e) => {
+    // A held key repeats its keydown: only the first one is a press. Space clicks at keyup, but it was pressed now.
+    if ((e.key !== "Enter" && e.key !== " ") || e.repeat) return;
+    const on = control(e.target);
+    press = e.isTrusted && on && on === tabbed ? { on, at: Date.now(), key: true } : null;
+  },
+  true,
+);
+// The page can focus the frame again (iframe.focus()) while the candidate types elsewhere: it finds nothing focused.
+addEventListener("blur", () => {
+  tabbed = null;
+  press = null;
+  (document.activeElement as HTMLElement | null)?.blur?.();
+});
+/** Where a pointer click on it would land: a key's click carries no point. */
+const centre = (el: Element) => {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+};
 
 const act = (a: CardAction) => {
+  const p = press;
+  const c = clicked;
+  press = null;
+  clicked = null;
   if (GUARDED.has(a.a) && !visible) return;
   if ("at" in a) {
     // A click: pressed and released on this same row or button, and stamped with when it was pressed.
-    const p = press;
-    const c = clicked;
-    press = null;
-    clicked = null;
     if (!p || !c || p.on !== c) return;
-    a = { ...a, down: p.at };
+    a = { ...a, at: p.key ? centre(c) : a.at, down: p.at };
   }
   post({ act: a });
 };

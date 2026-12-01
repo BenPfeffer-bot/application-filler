@@ -52,10 +52,10 @@
           <div class="tiles" role="radiogroup" aria-label="How to connect">
             <label class="tile"><input type="radio" name="backend" value="subscription" />
               <b>My Claude subscription</b>
-              <span>Pro or Max, through Claude Code on this computer. Install Claude Code, log in, then run, once in the project folder: <code>npm run install-host -- --unpacked &lt;extension folder&gt;</code> for a copy loaded from a folder (the GitHub zip; again if you move the folder), or <code>npm run install-host -- --extension-id &lt;extension id&gt;</code> for the Microsoft Edge Add-ons build. Uses your plan's limits, not API credits.</span></label>
+              <span>Pro or Max, through Claude Code on this computer. <b class="warn">Unofficial:</b> Anthropic's terms ask apps like this one to use an API key. This mode runs Claude Code under your own login, for your own use only, and may stop working if Anthropic enforces its terms. Needs a small helper installed from Terminal (see the README's Install section). Uses your plan's limits, not API credits.</span></label>
             <label class="tile"><input type="radio" name="backend" value="api" />
               <b>Anthropic API key</b>
-              <span>Billed to your API credits in the Claude Console. The key is stored only in this browser.</span></label>
+              <span>Recommended. Billed to your API credits in the Claude Console. The key is stored only in this browser.</span></label>
           </div>
           <div class="row" id="apiKeyRow">
             <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API key" />
@@ -68,7 +68,7 @@
             <div class="row"><button id="consentYes" class="primary" type="button">Allow sending to Claude</button></div>
           </div>
           <div class="row" id="consentDone" hidden><span id="consentDoneText" class="status"></span><button id="consentWithdraw" class="quiet" type="button">Withdraw</button></div>
-          <label class="row"><input type="checkbox" id="noClaude" role="switch" />
+          <label class="row check"><input type="checkbox" id="noClaude" role="switch" />
             <span><b>Don't send anything to Claude</b> <span class="muted">CV reading, Fill's matching and drafts send nothing. Fill uses simple matching on this computer only; type your profile in yourself below.</span></span></label>
         </section>
 

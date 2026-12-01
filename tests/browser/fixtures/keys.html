@@ -1,0 +1,17 @@
+<!doctype html><html><head><title>Acme careers</title></head><body>
+<h1>Apply</h1>
+<!-- Keyboard cases for the list's buttons: Email is the last field, so Tab out of it goes into the list's frame (the card is the page's last element). -->
+<form onsubmit="return false">
+<label for="first">First name</label> <input id="first" name="first"><br>
+<label for="mail">Email</label> <input id="mail" type="email" name="email"><br>
+</form>
+<script>
+window.hide = (how) => {
+  const host = document.getElementById("application-filler-suggest");
+  if (how === "opacity") host.style.opacity = "0";
+  if (how === "cover") { const d = document.createElement("div"); d.id = "decoy"; d.textContent = "Press Enter to continue"; d.style.cssText = "position:fixed;inset:0;background:#2563eb;color:#fff;font:24px sans-serif;pointer-events:none;z-index:2147483647"; document.body.append(d); }
+};
+// The candidate's Tab out of Email is turned into a focus() on the list's frame (the test hands the page the frame, which it can't reach itself).
+window.stealTab = (frame) => mail.addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); frame.focus(); } });
+window.values = () => ({ first: first.value, mail: mail.value });
+</script></body></html>

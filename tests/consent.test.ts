@@ -260,16 +260,29 @@ describe("T1: the consent is asked in the extension's own pages", () => {
 describe("T2, T3: install words, README and licence", () => {
   const read = (p: string) => readFileSync(join(import.meta.dirname, "..", p), "utf8");
 
-  it("the helper's messages and Settings name both installs: --unpacked <folder> and --extension-id <id>", async () => {
+  it("the helper's messages name both installs: --unpacked <folder> and --extension-id <id>; Settings points to the README", async () => {
     const { friendlyHostError } = await import("../src/llm/subscription.ts");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const started = friendlyHostError("could not start Claude Code");
     warn.mockRestore();
     const missing = read("src/llm/subscription.ts").match(/isn't installed for this copy[^"]*/)![0];
-    for (const t of [started, missing, read("src/options/options.html")]) {
+    for (const t of [started, missing]) {
       expect(t).toMatch(/--unpacked (<|&lt;)extension folder(>|&gt;)/);
       expect(t).toMatch(/--extension-id (<|&lt;)extension id(>|&gt;)/);
     }
+    expect(read("src/options/options.html")).toContain("see the README's Install section");
+  });
+
+  it("the subscription mode is marked unofficial in Settings and the README; the API key is the recommended way", () => {
+    const html = read("src/options/options.html");
+    const tile = html.slice(html.indexOf('value="subscription"'), html.indexOf('value="api"'));
+    expect(tile).toContain("Unofficial:");
+    expect(tile).toContain("Anthropic's terms ask apps like this one to use an API key");
+    expect(html.slice(html.indexOf('value="api"'))).toMatch(/<span>Recommended\./);
+    const md = read("README.md");
+    expect(md).toContain("**Unofficial mode.**");
+    expect(md).toContain("https://code.claude.com/docs/en/legal-and-compliance");
+    expect(md).toContain("https://benpfeffer-bot.github.io/application-filler/");
   });
 
   it("README: access per site from the popup, the release install, the API key as default, MIT", () => {
