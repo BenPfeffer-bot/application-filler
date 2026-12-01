@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Software Engineer, New Grad (2027) - Application - Northwind Labs</title></head><body>
+<h1>Software Engineer, New Grad (2027)</h1><p>Northwind Labs · University recruiting</p>
+<form>
+<h2>About you</h2>
+<label for="fn">First name *</label><input id="fn" name="first_name" required>
+<label for="ln">Last name *</label><input id="ln" name="last_name" required>
+<label for="em">Email *</label><input id="em" type="email" name="email" required>
+<label for="ph">Phone</label><input id="ph" type="tel" name="phone">
+<label for="gh">GitHub</label><input id="gh" type="url" name="github">
+
+<h2>Education</h2>
+<label for="school">University *</label><input id="school" name="school" required>
+<label for="degree">Degree *</label><select id="degree" name="degree" required><option value="">Select…</option><option>Associate's</option><option>Bachelor's</option><option>Master's</option><option>PhD</option></select>
+<label for="major">Major *</label><input id="major" name="major" required>
+<label for="minor">Minor</label><input id="minor" name="minor">
+<label for="gpa">GPA</label><input id="gpa" name="gpa">
+<label for="gpascale">GPA scale</label><select id="gpascale" name="gpa_scale"><option value="">Select…</option><option>4.0</option><option>5.0</option><option>10.0</option><option>100</option></select>
+<label for="grad">Expected graduation date *</label><input id="grad" type="month" name="graduation" required>
+<fieldset><legend>Are you currently enrolled in a degree program? *</legend>
+  <label><input type="radio" name="enrolled" value="yes"> Yes</label><label><input type="radio" name="enrolled" value="no"> No</label></fieldset>
+<label for="coursework">Relevant coursework</label><textarea id="coursework" name="coursework"></textarea>
+<label for="honors">Academic honors and awards</label><input id="honors" name="honors">
+
+<h2>Most recent internship</h2>
+<label for="intern-co">Company</label><input id="intern-co" name="internship_company">
+<label for="intern-title">Title</label><input id="intern-title" name="internship_title">
+
+<h2>Project</h2>
+<p>Tell us about a project you built (class, personal or hackathon).</p>
+<label for="p-name">Project name</label><input id="p-name" name="project_name">
+<label for="p-url">Link (repository or demo)</label><input id="p-url" type="url" name="project_url">
+<label for="p-tech">Technologies used</label><input id="p-tech" name="project_tech">
+<label for="p-desc">Short description</label><textarea id="p-desc" name="project_description"></textarea>
+
+<h2>Beyond the classroom</h2>
+<label for="lead">Leadership roles or extracurricular activities</label><input id="lead" name="leadership">
+<label for="cl">Why Northwind Labs? (optional)</label><textarea id="cl" name="why_us"></textarea>
+<button type="submit">Submit application</button>
+</form></body></html>

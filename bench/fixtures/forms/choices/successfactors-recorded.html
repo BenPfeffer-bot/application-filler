@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Career Opportunities: Apply</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .sfoverlaycontainer { position: absolute; background: #fff; border: 1px solid #999; }
+  .sf-combo-listselect { max-height: 398px; overflow: auto; }
+</style></head><body>
+<h1>Job Application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script>
+  // The SuccessFactors widget as recorded live (lib/choices.js: options at 450 ms, page 2 200 ms
+  // later, page 3 only on scrolling, search replies at 1300 ms, a list that still comes after an
+  // early Escape), with controls left in the states the recording saw them in.
+  const c = window.choices;
+  const box = (label) => document.querySelector(`[data-fixture="${Object.values(window.__state).find((x) => x.label === label).key}"] input[role=combobox]`);
+  const press = (el) => ["mousedown", "mouseup", "click"].forEach((t) => el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true })));
+  /** Runs at once what the widget would run later, so a control is in its state when the page has loaded. */
+  function now(fn) {
+    const later = window.setTimeout;
+    window.setTimeout = (f) => (f(), 0);
+    try {
+      fn();
+    } finally {
+      window.setTimeout = later;
+    }
+  }
+  /** Open the list and click an option, as a person would. */
+  const pick = (input, label) => {
+    press(input);
+    press(Array.from(document.querySelectorAll('[role="option"]')).find((o) => o.textContent === label));
+  };
+  /**
+   * Type over the box: the text stays, the stored choice too (recorded: "AMD" chosen, "EU" typed,
+   * then blur, on one bank). Escape in place of the blur, as here, is assumed, not recorded.
+   */
+  const typeOver = (input, text) => {
+    input.value = text;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", keyCode: 27, bubbles: true }));
+  };
+
+  c.page(c.successFactors, {
+    special() {
+      c.successFactors({ label: "Country", field: "country", options: c.countries, want: "Zimbabwe", cases: ["option only on page 3: found by searching"] });
+      // 199 options and No Selection: two full pages, an exact multiple of 100 (not recorded).
+      c.successFactors({ label: "Calling code", field: "callingCode", options: c.dialCodes.slice(0, 199), want: "Portugal (+351)", cases: ["last page full: maybe more"] });
+      c.successFactors({ label: "Currency", field: "Currency", options: c.currencies, want: "AMD", cases: ["chosen before the Fill"] });
+      // Text typed over a stored choice, left after a blur: recorded (the box keeps "EU", the title
+      // and the stored value keep AMD). What a click elsewhere does to it is not: lib/choices.js
+      // puts the title back on ANY mousedown outside the widget. Recorded is only the widget's own
+      // case: typed, still focused, its list showing, then an outside click. The revert of a box
+      // that has no focus, by a click on another widget, is assumed; this control is the only one
+      // on the page in that state.
+      c.successFactors({ label: "Salary currency", field: "salaryCurrency", options: c.currencies, cases: ["text typed over a choice", "reverted by a click on another widget (assumed)"] });
+      // No stored value beside its picklist: assumed, not recorded (no such control is in the record).
+      c.successFactors({ label: "Preferred office", field: "office", options: ["Lisbon", "Porto"], want: "Porto", cases: ["no stored value beside the picklist"] });
+    },
+  });
+  now(() => {
+    // Every live choice ended on No Selection: chosen, then cleared.
+    Object.values(window.__state).filter((x) => x.yesNo).forEach((x, i) => i % 2 === 0 && pick(box(x.label), "No Selection"));
+    pick(box("Currency"), "AMD");
+    pick(box("Salary currency"), "AMD");
+    typeOver(box("Salary currency"), "EU");
+  });
+  box("Preferred office").closest("[data-fixture]").querySelector('input[type="hidden"]').remove();
+</script></body></html>

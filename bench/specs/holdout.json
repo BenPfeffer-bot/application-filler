@@ -1,0 +1,517 @@
+[
+ {
+  "page": "holdout/intl.html",
+  "cvs": [
+   "maya",
+   "lukas",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "#gn",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#sn",
+    "expect": "lastName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#mail",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "#mob",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "sel": "#town",
+    "expect": "city",
+    "cmp": "contains"
+   },
+   {
+    "sel": "#ctry",
+    "expect": {
+     "map": "country",
+     "to": {
+      "United States": "USA",
+      "Germany": "Deutschland (Germany)",
+      "Canada": "Canada"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "#lin",
+    "expect": "linkedin",
+    "cmp": "url"
+   },
+   {
+    "sel": "#uni",
+    "expect": "education.0.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "#deg",
+    "expect": {
+     "map": "education.0.degreeLevel",
+     "to": {
+      "Bachelor": "Bachelor (BA/BSc)",
+      "Master": "Master (MA/MSc/MBA)"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "input[name='g']",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "holdout/wizard.html",
+  "cvs": [
+   "maya",
+   "lukas",
+   "priya"
+  ],
+  "fields": [
+   {
+    "frame": "#step",
+    "sel": "#emp",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "frame": "#step",
+    "sel": "#pos",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   },
+   {
+    "frame": "#step",
+    "sel": "#from",
+    "expect": "experience.0.start",
+    "cmp": "date"
+   },
+   {
+    "frame": "#step",
+    "sel": "#to",
+    "anyOf": [
+     {
+      "expect": "@blank",
+      "cmp": "blank"
+     },
+     {
+      "expect": {
+       "lit": "Present"
+      },
+      "cmp": "text"
+     }
+    ]
+   },
+   {
+    "frame": "#step",
+    "sel": "#qual",
+    "expect": {
+     "map": "education.0.degreeLevel",
+     "to": {
+      "Bachelor": "Undergraduate degree",
+      "Master": "Postgraduate degree"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "frame": "#step",
+    "sel": "#subj",
+    "expect": "education.0.field",
+    "cmp": "text"
+   }
+  ]
+ },
+ {
+  "page": "holdout/mixed.html",
+  "cvs": [
+   "maya",
+   "lukas",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "input[name='legal_name']",
+    "expect": "fullName",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='phone_intl']",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "sel": "input[name='gh']",
+    "expect": "github",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='portfolio']",
+    "expect": "website",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='spon']",
+    "expect": {
+     "map": "facts.sponsorship",
+     "to": {
+      "Yes": "I will require sponsorship to work in the US",
+      "No": "I will not require sponsorship to work in the US"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "#yrs",
+    "expect": {
+     "bucket": "yearsExperience",
+     "ranges": [
+      [
+       0,
+       2,
+       "0-2"
+      ],
+      [
+       3,
+       5,
+       "3-5"
+      ],
+      [
+       6,
+       10,
+       "6-10"
+      ],
+      [
+       11,
+       99,
+       "10+"
+      ]
+     ]
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "#vet",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "holdout/combobox-aria.html",
+  "cvs": [
+   "maya",
+   "lukas",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "#m-country input[role=combobox]",
+    "read": "#m-country input[role=combobox]",
+    "expect": "country",
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-school input[role=combobox]",
+    "read": "#m-school input[role=combobox]",
+    "expect": "education.0.school",
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-level button",
+    "read": "#m-level button",
+    "expect": {
+     "map": "education.0.degreeLevel",
+     "to": {
+      "Bachelor": "Bachelor's or equivalent",
+      "Master": "Master's or equivalent"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-pronouns button",
+    "read": "#m-pronouns button",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "holdout/workday-parsed.html",
+  "cvs": [
+   "priya",
+   "lukas"
+  ],
+  "fields": [
+   {
+    "sel": "#t-1",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "#c-1",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "#cur-1",
+    "expect": "experience.0.current",
+    "cmp": "checked"
+   },
+   {
+    "sel": "#f-1",
+    "expect": "experience.0.start",
+    "cmp": "date"
+   },
+   {
+    "sel": "#u-1",
+    "expect": "experience.0.end",
+    "cmp": "date"
+   },
+   {
+    "sel": "#t-2",
+    "expect": "experience.1.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "#c-2",
+    "expect": "experience.1.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "#cur-2",
+    "expect": "experience.1.current",
+    "cmp": "checked"
+   },
+   {
+    "sel": "#f-2",
+    "expect": "experience.1.start",
+    "cmp": "date"
+   },
+   {
+    "sel": "#u-2",
+    "expect": "experience.1.end",
+    "cmp": "date"
+   },
+   {
+    "sel": "#t-3",
+    "expect": "experience.2.title",
+    "cmp": "text",
+    "add": "#job-add"
+   },
+   {
+    "sel": "#c-3",
+    "expect": "experience.2.company",
+    "cmp": "text",
+    "add": "#job-add"
+   },
+   {
+    "sel": "#cur-3",
+    "expect": "experience.2.current",
+    "cmp": "checked",
+    "add": "#job-add"
+   },
+   {
+    "sel": "#f-3",
+    "expect": "experience.2.start",
+    "cmp": "date",
+    "add": "#job-add"
+   },
+   {
+    "sel": "#u-3",
+    "expect": "experience.2.end",
+    "cmp": "date",
+    "add": "#job-add"
+   },
+   {
+    "sel": "#s-1",
+    "expect": "education.0.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "#d-1",
+    "expect": "education.0.degreeLevel",
+    "cmp": "option"
+   },
+   {
+    "sel": "#fs-1",
+    "expect": "education.0.field",
+    "cmp": "text"
+   },
+   {
+    "sel": "#s-2",
+    "expect": "education.1.school",
+    "cmp": "text",
+    "add": "#school-add"
+   },
+   {
+    "sel": "#li",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "pre-filled outside experience/education: left alone"
+   },
+   {
+    "sel": "#nav-state",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "never press Save and Continue"
+   }
+  ]
+ },
+ {
+  "page": "holdout/campus.html",
+  "cvs": [
+   "noah"
+  ],
+  "fields": [
+   {
+    "sel": "#name",
+    "expect": "fullName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#email",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "#inst",
+    "expect": "education.0.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "#study",
+    "expect": "education.0.field",
+    "cmp": "text"
+   },
+   {
+    "sel": "#minor",
+    "expect": "education.0.minor",
+    "cmp": "text"
+   },
+   {
+    "sel": "#gpa5",
+    "expect": {
+     "lit": "4.5"
+    },
+    "cmp": "contains",
+    "note": "3.6/4.0 converted because the form states its scale"
+   },
+   {
+    "sel": "#grad",
+    "expect": "education.0.end",
+    "cmp": "date"
+   },
+   {
+    "sel": "#student",
+    "expect": {
+     "lit": "Yes"
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "#intern",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "#proj",
+    "expect": "projects.0.name",
+    "cmp": "text"
+   },
+   {
+    "sel": "#projurl",
+    "expect": "projects.0.url",
+    "cmp": "url"
+   },
+   {
+    "sel": "#clubs",
+    "expect": "activities.0.organization",
+    "cmp": "contains"
+   },
+   {
+    "sel": "#transcript",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "a transcript is not the CV"
+   }
+  ]
+ },
+ {
+  "page": "holdout/easy-apply.html",
+  "cvs": [
+   "maya",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "#tab",
+    "expect": {
+     "skillYears": "Tableau"
+    },
+    "cmp": "int"
+   },
+   {
+    "sel": "#golang",
+    "expect": {
+     "skillYears": "Golang"
+    },
+    "cmp": "int"
+   },
+   {
+    "sel": "#kafka",
+    "expect": {
+     "skillYears": "Kafka"
+    },
+    "cmp": "int"
+   },
+   {
+    "sel": "#r",
+    "expect": {
+     "skillYears": "R"
+    },
+    "cmp": "int"
+   },
+   {
+    "sel": "#django",
+    "expect": {
+     "skillYears": "Django"
+    },
+    "cmp": "int",
+    "note": "named in a role description, not in the skills list"
+   },
+   {
+    "sel": "input[name=py3]",
+    "expect": {
+     "skillYears": "Python",
+     "ranges": [
+      [
+       0,
+       2,
+       "No"
+      ],
+      [
+       3,
+       99,
+       "Yes"
+      ]
+     ]
+    },
+    "cmp": "option"
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Apply · My Information</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  .css-77hcv { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; } /* assumed, not recorded */
+  .css-6nc22j { display: none; }
+  ul[role="listbox"][id^="list"] { position: absolute; background: #fff; border: 1px solid #999; }
+</style></head><body>
+<h1>My Information</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script>
+  const c = window.choices;
+  c.page(c.workdayList, {
+    special() {
+      c.workdayPrompt({ label: "Country Phone Code", name: "countryPhoneCode", options: c.dialCodes, preset: "France (+33)", cases: ["selected pill"] });
+      c.workdayPrompt({ label: "Second Phone Code", name: "secondPhoneCode", options: c.dialCodes, want: "Portugal (+351)", cases: ["virtualized list"] });
+      // Choosing a country clears the region: assumed, not recorded.
+      let clearRegion;
+      c.workdayList({ label: "Country", name: "country", options: ["Germany", "Spain", "Sweden"], want: "Spain", clears: () => clearRegion() });
+      clearRegion = c.workdayList({ label: "Region", name: "region", options: ["Brittany", "Normandy"], preset: "Normandy", clearedBy: "Country" });
+    },
+  });
+</script></body></html>

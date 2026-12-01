@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Application Filler settings</title>
+    <link rel="icon" href="../icons/icon-32.png" />
+    <link rel="stylesheet" href="../ui.css" />
+  </head>
+  <body class="options">
+    <div class="shell">
+      <nav class="index" aria-label="Settings sections">
+        <a class="brand" href="#top"><img src="../icons/icon-48.png" alt="" width="30" height="30" /><span>Application Filler</span></a>
+        <p class="index-label">Set up</p>
+        <ol>
+          <li><a class="nav" href="#connect"><span class="dot" data-step="connect"><span>1</span></span>Connect to Claude</a></li>
+          <li><a class="nav" href="#cv"><span class="dot" data-step="cv"><span>2</span></span>Add your CV</a></li>
+          <li><a class="nav" href="#profile"><span class="dot" data-step="profile"><span>3</span></span>Check your profile</a></li>
+        </ol>
+        <p class="index-label">Fine-tune</p>
+        <ul>
+          <li><a class="nav" href="#skills">Years per skill</a></li>
+          <li><a class="nav" href="#answers-sect">Your answers</a></li>
+          <li><a class="nav" href="#saved-sect">Saved details</a></li>
+          <li><a class="nav" href="#sites-sect">Suggestions on sites</a></li>
+          <li><a class="nav" href="#activity">Activity</a></li>
+          <li><a class="nav" href="#privacy">Privacy</a></li>
+        </ul>
+        <p class="foot">Nothing is ever submitted for you.</p>
+      </nav>
+
+      <main id="top">
+        <header class="hero">
+          <div>
+            <h1>Your CV, typed into every application.</h1>
+            <p class="lede">Click Fill on a job application. Fields are filled from your CV and saved answers, each marked with where it came from, and left for you to check before you submit.</p>
+            <p class="setup-state" id="setupState" data-ready="false">Checking your setup…</p>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <p class="m-title">Apply for Data Analyst</p>
+            <div class="m-field"><p class="m-label">Full name</p><div class="m-box filled"><span class="m-text">Ada Moreno</span><span class="tag cv">CV</span></div></div>
+            <div class="m-field"><p class="m-label">Email</p><div class="m-box filled"><span class="m-text">ada.moreno@example.com</span><span class="tag cv">CV</span></div></div>
+            <div class="m-field"><p class="m-label">Years of SQL experience</p><div class="m-box check"><span class="m-text">4</span><span class="tag chk">Check</span></div></div>
+            <div class="m-field"><p class="m-label">Why do you want to join us?</p><div class="m-box open">Open question</div></div>
+            <div class="m-card"><b>Open question</b><span class="muted">Draft from your CV and the posting</span><span class="m-btn">✦ Draft</span></div>
+          </div>
+        </header>
+
+        <section class="sect" id="connect" aria-labelledby="h-connect">
+          <h2 id="h-connect"><span class="dot" data-step="connect"><span>1</span></span>Connect to Claude</h2>
+          <p class="intro">Claude reads your CV and works out what goes in each field. Pick how the extension reaches it.</p>
+          <div class="tiles" role="radiogroup" aria-label="How to connect">
+            <label class="tile"><input type="radio" name="backend" value="subscription" />
+              <b>My Claude subscription</b>
+              <span>Pro or Max, through Claude Code on this computer. Install Claude Code, log in, then run, once in the project folder: <code>npm run install-host -- --unpacked &lt;extension folder&gt;</code> for a copy loaded from a folder (the GitHub zip; again if you move the folder), or <code>npm run install-host -- --extension-id &lt;extension id&gt;</code> for the Microsoft Edge Add-ons build. Uses your plan's limits, not API credits.</span></label>
+            <label class="tile"><input type="radio" name="backend" value="api" />
+              <b>Anthropic API key</b>
+              <span>Billed to your API credits in the Claude Console. The key is stored only in this browser.</span></label>
+          </div>
+          <div class="row" id="apiKeyRow">
+            <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API key" />
+            <button id="saveKey">Save key</button>
+          </div>
+          <div class="row"><button id="testConn">Test connection</button><span id="keyStatus" class="status" role="status"></span></div>
+          <div id="consentBox" class="confirm" role="group" aria-labelledby="consentTitle" hidden>
+            <p id="consentTitle"><b>Before anything goes to Claude</b></p>
+            <p id="consentText"></p>
+            <div class="row"><button id="consentYes" class="primary" type="button">Allow sending to Claude</button></div>
+          </div>
+          <div class="row" id="consentDone" hidden><span id="consentDoneText" class="status"></span><button id="consentWithdraw" class="quiet" type="button">Withdraw</button></div>
+          <label class="row"><input type="checkbox" id="noClaude" role="switch" />
+            <span><b>Don't send anything to Claude</b> <span class="muted">CV reading, Fill's matching and drafts send nothing. Fill uses simple matching on this computer only; type your profile in yourself below.</span></span></label>
+        </section>
+
+        <section class="sect" id="cv" aria-labelledby="h-cv">
+          <h2 id="h-cv"><span class="dot" data-step="cv"><span>2</span></span>Add your CV</h2>
+          <p class="intro">PDF, Word (.docx) or plain text. Claude reads it once and turns it into the profile below; you can replace it any time.</p>
+          <label class="drop" id="drop">
+            <span class="sheet" aria-hidden="true"></span>
+            <span class="what"><b id="cvName">Choose your CV</b><span class="muted small">or drop the file here</span></span>
+            <input id="cvFile" type="file" accept=".pdf,.docx,.txt,.md" />
+            <button id="importCv" class="primary" type="button">Read CV</button>
+          </label>
+          <p id="cvStatus" class="status row" role="status"></p>
+        </section>
+
+        <section class="sect" id="profile" aria-labelledby="h-profile">
+          <h2 id="h-profile"><span class="dot" data-step="profile"><span>3</span></span>Check your profile</h2>
+          <p class="intro">This is what forms are filled from. Anything highlighted is missing from your CV. Students and recent graduates: check projects, coursework, GPA and graduation date.</p>
+          <div class="profile" id="profileView"></div>
+          <label class="field" for="gpaPolicy">When a form asks for your GPA
+            <select id="gpaPolicy">
+              <option value="share">Fill it in from my CV</option>
+              <option value="never">Leave it blank</option>
+            </select>
+          </label>
+          <details class="advanced">
+            <summary>Edit details</summary>
+            <p class="muted small row">Every field of your profile as JSON. Fix anything Claude read wrong, then save.</p>
+            <textarea id="profile-json" rows="22" spellcheck="false" aria-label="Profile JSON"></textarea>
+            <div class="row"><button id="saveProfile" class="primary">Save profile</button><span id="profileStatus" class="status" role="status"></span></div>
+          </details>
+        </section>
+
+        <section class="sect" id="skills" aria-labelledby="h-skills">
+          <h2 id="h-skills">Years per skill</h2>
+          <p class="intro">For questions like "How many years of experience do you have with Python?". Counted from the roles on your CV that name each skill, and rounded down. If a number is wrong, type the right one.</p>
+          <label class="check"><input type="checkbox" id="countInternships" /> Count internships</label>
+          <label class="check"><input type="checkbox" id="countProjects" /> Count side and class projects</label>
+          <div class="table-wrap">
+            <table id="skillsTable" class="skills"><thead><tr><th>Skill</th><th>From your CV</th><th>Your number</th><th>Based on</th></tr></thead><tbody></tbody></table>
+          </div>
+          <div class="row"><input id="newSkill" placeholder="Add a skill, e.g. Docker" aria-label="Skill to add" /><button id="addSkill">Add skill</button><button id="saveSkills" class="primary">Save years</button><span id="skillsStatus" class="status" role="status"></span></div>
+        </section>
+
+        <section class="sect" id="answers-sect" aria-labelledby="h-answers">
+          <h2 id="h-answers">Your answers</h2>
+          <p class="intro">What your CV doesn't say: work authorization, notice period, salary, and answers you gave on earlier forms. Questions about gender, ethnicity, veteran status or disability are only ever answered from what you type here.</p>
+          <label class="field" for="rememberMode">When you answer a question on a form yourself
+            <select id="rememberMode">
+              <option value="ask">Ask before remembering it</option>
+              <option value="always">Remember it automatically</option>
+              <option value="never">Don't remember it</option>
+            </select>
+          </label>
+          <p class="muted small row">ID numbers, passwords, bank details, demographic answers and long written answers are never remembered.</p>
+          <div id="answers"></div>
+          <div class="row"><button id="addAnswer">Add answer</button><button id="saveAnswers" class="primary">Save answers</button><span id="answersStatus" class="status" role="status"></span></div>
+          <div id="neverBox" hidden>
+            <h3 class="row">Never remembered</h3>
+            <div id="never" class="never-list"></div>
+          </div>
+        </section>
+
+        <section class="sect" id="saved-sect" aria-labelledby="h-saved">
+          <h2 id="h-saved">Saved details</h2>
+          <p class="intro">Other addresses, emails, phone numbers and spellings of your name. On application forms, the list under a field offers them after the ones from your CV; picking an address fills the whole address.</p>
+          <p class="muted small" id="savedFromCv"></p>
+          <h3 class="row">Addresses</h3>
+          <div id="savedAddresses" class="saved-list"></div>
+          <div class="row"><button id="addAddress">Add address</button></div>
+          <h3 class="row">Emails</h3>
+          <div id="savedEmails" class="saved-list"></div>
+          <div class="row"><button id="addEmail">Add email</button></div>
+          <h3 class="row">Phone numbers</h3>
+          <div id="savedPhones" class="saved-list"></div>
+          <div class="row"><button id="addPhone">Add phone number</button></div>
+          <h3 class="row">Names</h3>
+          <div id="savedNames" class="saved-list"></div>
+          <div class="row"><button id="addName">Add name</button></div>
+          <div class="row"><button id="saveSaved" class="primary">Save details</button><span id="savedStatus" class="status" role="status"></span></div>
+        </section>
+
+        <section class="sect" id="sites-sect" aria-labelledby="h-sites">
+          <h2 id="h-sites">Suggestions on sites</h2>
+          <p class="intro">When you click into a blank field on an application site, a card under it offers the value you've filled before. It works on Greenhouse, Lever, Workday, Ashby and other applicant tracking systems once you allow the site (Chrome asks when you turn it on or click Fill in the extension's popup). Turn it on or off for the site you're on from the popup.</p>
+          <ul class="site-list" id="siteList"></ul>
+        </section>
+
+        <section class="sect" id="activity" aria-labelledby="h-activity">
+          <h2 id="h-activity">Activity</h2>
+          <p class="intro">What the extension shared, and where: CVs read, pages filled and drafts written. Kept only in this browser.</p>
+          <ol class="activity" id="activityList"></ol>
+          <div class="row"><button id="clearActivity" class="quiet">Clear activity</button><span id="activityStatus" class="status" role="status"></span></div>
+        </section>
+
+        <section class="sect" id="privacy" aria-labelledby="h-privacy">
+          <h2 id="h-privacy">Privacy</h2>
+          <p class="intro">What happens to your CV and answers.</p>
+          <ul class="facts">
+            <li><b>Kept in this browser</b><span>Your CV, profile and answers are stored in Chrome on this computer. There is no Application Filler server and no analytics.</span></li>
+            <li><b>Sent to Claude only when you act</b><span>When you read a CV, click Fill, or ask for a draft: your profile, your answers and the form's questions. Fill also sends the page title and the start of the page's text (up to about 1,500 characters), to know where the job is and which currency it pays. A draft sends the page title and the job posting (up to about 8,000 characters).</span></li>
+            <li><b>Your Claude account</b><span>Requests go through Claude Code on this computer or to the Anthropic API with your key, under your account's terms.</span></li>
+            <li><b>You submit</b><span>The extension never presses Submit, Next or Save and Continue. Open questions are only drafted when you ask, and you insert the draft yourself.</span></li>
+          </ul>
+          <div class="row"><button id="deleteAll" class="quiet">Delete all data</button><span id="deleteStatus" class="status" role="status"></span></div>
+          <div id="deleteConfirm" class="confirm" hidden>
+            <p>This deletes your API key, CV, profile, answers, saved details, site settings and activity from this browser, and gives back the site access you allowed. It can't be undone.</p>
+            <div class="row"><button id="deleteYes" class="danger">Delete everything</button><button id="deleteNo">Cancel</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Career Opportunities: Apply</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .sfoverlaycontainer { position: absolute; background: #fff; border: 1px solid #999; }
+  .sf-combo-listselect { max-height: 398px; overflow: auto; }
+</style></head><body>
+<h1>Job Application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script>
+  const c = window.choices;
+  c.page(c.successFactors, {
+    each: () => ({ cases: ["late list that stays open", "missing aria-controls target"] }),
+    special() {
+      c.successFactors({ label: "Currency", field: "Currency", options: c.currencies, want: "SEK", cases: ["duplicated list id"] });
+      let enableState;
+      c.successFactors({ label: "Country", field: "country", options: c.countries, want: "Andorra", enables: (on) => enableState(on) });
+      enableState = c.successFactors({ label: "State/Province", field: "state", options: ["Canillo", "Encamp"], disabled: true });
+    },
+  });
+</script></body></html>

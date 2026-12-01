@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Application</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  ul[role="listbox"] { border: 1px solid #999; }
+</style></head><body>
+<h1>Application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script src="/lib/orders.js"></script>
+<script>
+  // Order (a) of a review: a search shows "No results" in its box at once, and its
+  // results 2.5 s later, after the Fill stopped waiting. The next question's own list takes 3 s,
+  // so the late results come while it waits; they hold Yes and No, so they could answer it.
+  const c = window.choices;
+  const o = window.orders;
+  c.page(c.ariaCombo, {
+    special() {
+      o.lateSearch({ label: "School", want: "Bocconi", note: true, opens: ["Aalto University", "Cass Business School"], results: () => ["Yes", "No"], resultsMs: () => 2500, cases: ["'No results' in its box before late results"] });
+      o.slowList({ label: "Did you graduate from it?", options: ["Yes", "No"], want: "Yes", cases: ["own list takes 3 s"] });
+    },
+  });
+</script></body></html>

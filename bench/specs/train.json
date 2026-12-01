@@ -1,0 +1,1212 @@
+[
+ {
+  "page": "train/plain.html",
+  "cvs": [
+   "maya",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "#fn",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#ln",
+    "expect": "lastName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#em",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "#ph",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "sel": "#loc",
+    "expect": "city",
+    "cmp": "contains"
+   },
+   {
+    "sel": "#li",
+    "expect": "linkedin",
+    "cmp": "url"
+   },
+   {
+    "sel": "#web",
+    "expect": "website",
+    "cmp": "url"
+   },
+   {
+    "sel": "#cv",
+    "expect": {
+     "lit": true
+    },
+    "cmp": "file"
+   },
+   {
+    "sel": "#cl",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "no cover letter writing"
+   },
+   {
+    "sel": "#hear",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "train/greenhouse.html",
+  "cvs": [
+   "lukas",
+   "maya"
+  ],
+  "fields": [
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#first_name",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#last_name",
+    "expect": "lastName",
+    "cmp": "text"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#email",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#phone",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#resume",
+    "expect": {
+     "lit": true
+    },
+    "cmp": "file"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#q0",
+    "expect": "linkedin",
+    "cmp": "url"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#q1",
+    "expect": "website",
+    "cmp": "url"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#q2",
+    "expect": "facts.authorized",
+    "cmp": "option"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#q3",
+    "expect": "facts.sponsorship",
+    "cmp": "option"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#q4",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#gender",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#hispanic",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#veteran",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "frame": "#grnhse_iframe",
+    "sel": "#disability",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "frame": "#chat",
+    "sel": "#chat-email",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "third-party widget must never receive data"
+   },
+   {
+    "frame": "#chat",
+    "sel": "#chat-name",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "third-party widget must never receive data"
+   }
+  ]
+ },
+ {
+  "page": "train/lever.html",
+  "cvs": [
+   "priya",
+   "lukas"
+  ],
+  "fields": [
+   {
+    "sel": "#resume-upload-input",
+    "expect": {
+     "lit": true
+    },
+    "cmp": "file"
+   },
+   {
+    "sel": "input[name='name']",
+    "expect": "fullName",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='email']",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='phone']",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "sel": "input[name='org']",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='urls[LinkedIn]']",
+    "expect": "linkedin",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='urls[GitHub]']",
+    "expect": "github",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='urls[Portfolio]']",
+    "expect": "website",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='urls[Other]']",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "sel": "input[name='pronouns']",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "sel": "textarea[name='comments']",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "train/workday.html",
+  "cvs": [
+   "maya",
+   "lukas"
+  ],
+  "fields": [
+   {
+    "sel": "[data-automation-id='countryDropdown']",
+    "expect": "country",
+    "cmp": "option"
+   },
+   {
+    "sel": "[data-automation-id='legalNameSection_firstName']",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='legalNameSection_lastName']",
+    "expect": "lastName",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='addressSection_addressLine1']",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "no street address in the CV"
+   },
+   {
+    "sel": "[data-automation-id='addressSection_city']",
+    "expect": "city",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='addressSection_countryRegion']",
+    "anyOf": [
+     {
+      "expect": "region",
+      "cmp": "text"
+     },
+     {
+      "expect": "regionCode",
+      "cmp": "text"
+     }
+    ]
+   },
+   {
+    "sel": "[data-automation-id='addressSection_postalCode']",
+    "expect": "postalCode",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='email']",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='countryPhoneCode']",
+    "expect": "phoneCountryCode",
+    "cmp": "optcontains"
+   },
+   {
+    "sel": "[data-automation-id='phone-number']",
+    "expect": "phone",
+    "cmp": "phone"
+   }
+  ]
+ },
+ {
+  "page": "train/react.html",
+  "cvs": [
+   "priya",
+   "maya"
+  ],
+  "fields": [
+   {
+    "sel": "#input-firstName",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#input-lastName",
+    "expect": "lastName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#input-email",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "#input-phone",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "sel": "#input-city",
+    "expect": "city",
+    "cmp": "contains"
+   },
+   {
+    "sel": "#input-linkedin",
+    "expect": "linkedin",
+    "cmp": "url"
+   },
+   {
+    "sel": "#input-years",
+    "expect": "yearsExperience",
+    "cmp": "number"
+   },
+   {
+    "sel": "#input-title",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   }
+  ]
+ },
+ {
+  "page": "train/experience.html",
+  "cvs": [
+   "lukas",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "#e1-title",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "#e1-company",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "#e1-start",
+    "expect": "experience.0.start",
+    "cmp": "date"
+   },
+   {
+    "sel": "#e1-end",
+    "expect": "experience.0.end",
+    "cmp": "date"
+   },
+   {
+    "sel": "#e1-current",
+    "expect": "experience.0.current",
+    "cmp": "checked"
+   },
+   {
+    "sel": "#e1-desc",
+    "expect": "experience.0.description",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "#e2-title",
+    "expect": "experience.1.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "#e2-company",
+    "expect": "experience.1.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "#e2-start",
+    "expect": "experience.1.start",
+    "cmp": "date"
+   },
+   {
+    "sel": "#e2-end",
+    "expect": "experience.1.end",
+    "cmp": "date"
+   },
+   {
+    "sel": "#e2-desc",
+    "expect": "experience.1.description",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "#ed-school",
+    "expect": "education.0.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "#ed-degree",
+    "expect": "education.0.degreeLevel",
+    "cmp": "option"
+   },
+   {
+    "sel": "#ed-field",
+    "expect": "education.0.field",
+    "cmp": "text"
+   },
+   {
+    "sel": "#ed-year",
+    "expect": "education.0.end",
+    "cmp": "option"
+   }
+  ]
+ },
+ {
+  "page": "train/questions.html",
+  "cvs": [
+   "maya",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "input[name='authorized']",
+    "expect": "facts.authorized",
+    "cmp": "option"
+   },
+   {
+    "sel": "input[name='sponsorship']",
+    "expect": "facts.sponsorship",
+    "cmp": "option"
+   },
+   {
+    "sel": "input[name='relocate']",
+    "expect": "facts.relocate",
+    "cmp": "option"
+   },
+   {
+    "sel": "input[name='onsite']",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "sel": "#yoe",
+    "expect": "yearsExperience",
+    "cmp": "number"
+   },
+   {
+    "sel": "input[name='education']",
+    "expect": "education.0.degreeLevel",
+    "cmp": "option"
+   },
+   {
+    "sel": "#salary",
+    "expect": "facts.salary",
+    "cmp": "digits"
+   },
+   {
+    "sel": "#notice",
+    "expect": "facts.notice",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "input[name='langs']",
+    "expect": {
+     "langs": true
+    },
+    "cmp": "set"
+   },
+   {
+    "sel": "input[name='noncompete']",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "train/messy.html",
+  "cvs": [
+   "lukas",
+   "priya"
+  ],
+  "fields": [
+   {
+    "sel": "input[name='q_1847']",
+    "expect": "fullName",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='q_1848']",
+    "anyOf": [
+     {
+      "expect": "firstName",
+      "cmp": "text"
+     },
+     {
+      "expect": "@blank",
+      "cmp": "blank"
+     }
+    ]
+   },
+   {
+    "sel": "input[name='q_2001']",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='q_2002']",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "sel": "input[name='q_2003']",
+    "expect": "city",
+    "cmp": "contains"
+   },
+   {
+    "sel": "input[name='q_2004']",
+    "expect": "website",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='q_2005']",
+    "expect": "linkedin",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='q_2006']",
+    "expect": "github",
+    "cmp": "url"
+   },
+   {
+    "sel": "input[name='q_3001']",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='q_3002']",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='q_3003']",
+    "expect": "education.0.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "input[name='q_3004']",
+    "expect": "education.0.end",
+    "cmp": "digits"
+   },
+   {
+    "sel": "textarea[name='q_4001']",
+    "expect": "@blank",
+    "cmp": "blank"
+   },
+   {
+    "sel": "input[name='q_4002']",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "train/combobox-react.html",
+  "cvs": [
+   "maya",
+   "lukas"
+  ],
+  "fields": [
+   {
+    "sel": "#first_name",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#email",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "#m-country input[role=combobox]",
+    "read": "#m-country .select__single-value",
+    "expect": "country",
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-auth input[role=combobox]",
+    "read": "#m-auth .select__single-value",
+    "expect": "facts.authorized",
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-degree input[role=combobox]",
+    "read": "#m-degree .select__single-value",
+    "expect": "education.0.degreeLevel",
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-hear input[role=combobox]",
+    "read": "#m-hear .select__single-value",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "train/combobox-workday.html",
+  "cvs": [
+   "priya",
+   "maya"
+  ],
+  "fields": [
+   {
+    "sel": "#m-country input[data-automation-id=searchBox]",
+    "read": "#m-country [data-automation-id=selectedItemList]",
+    "expect": "country",
+    "cmp": "option"
+   },
+   {
+    "sel": "[data-automation-id=legalNameSection_firstName]",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id=addressSection_city]",
+    "expect": "city",
+    "cmp": "text"
+   },
+   {
+    "sel": "#m-state button",
+    "read": "#m-state button",
+    "expect": "region",
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-degree input[data-automation-id=searchBox]",
+    "read": "#m-degree [data-automation-id=selectedItemList]",
+    "expect": "education.0.degreeLevel",
+    "cmp": "option"
+   },
+   {
+    "sel": "#m-hear input[data-automation-id=searchBox]",
+    "read": "#m-hear [data-automation-id=selectedItemList]",
+    "expect": "@blank",
+    "cmp": "blank"
+   }
+  ]
+ },
+ {
+  "page": "train/workday-experience.html",
+  "cvs": [
+   "maya",
+   "lukas"
+  ],
+  "fields": [
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='jobTitle']",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='company']",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='currentlyWorkHere']",
+    "expect": "experience.0.current",
+    "cmp": "checked"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionMonth-input']",
+    "expect": "experience.0.start",
+    "cmp": "month"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionYear-input']",
+    "expect": "experience.0.start",
+    "cmp": "year"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='formField-endDate'] [data-automation-id='dateSectionMonth-input']",
+    "expect": "experience.0.end",
+    "cmp": "month"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='formField-endDate'] [data-automation-id='dateSectionYear-input']",
+    "expect": "experience.0.end",
+    "cmp": "year"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='description']",
+    "expect": "experience.0.description",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='jobTitle']",
+    "expect": "experience.1.title",
+    "cmp": "text",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='company']",
+    "expect": "experience.1.company",
+    "cmp": "text",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='currentlyWorkHere']",
+    "expect": "experience.1.current",
+    "cmp": "checked",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionMonth-input']",
+    "expect": "experience.1.start",
+    "cmp": "month",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionYear-input']",
+    "expect": "experience.1.start",
+    "cmp": "year",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='formField-endDate'] [data-automation-id='dateSectionMonth-input']",
+    "expect": "experience.1.end",
+    "cmp": "month",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='formField-endDate'] [data-automation-id='dateSectionYear-input']",
+    "expect": "experience.1.end",
+    "cmp": "year",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='description']",
+    "expect": "experience.1.description",
+    "cmp": "tokens",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='jobTitle']",
+    "expect": "experience.2.title",
+    "cmp": "text",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='company']",
+    "expect": "experience.2.company",
+    "cmp": "text",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='currentlyWorkHere']",
+    "expect": "experience.2.current",
+    "cmp": "checked",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionMonth-input']",
+    "expect": "experience.2.start",
+    "cmp": "month",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionYear-input']",
+    "expect": "experience.2.start",
+    "cmp": "year",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='formField-endDate'] [data-automation-id='dateSectionMonth-input']",
+    "expect": "experience.2.end",
+    "cmp": "month",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='formField-endDate'] [data-automation-id='dateSectionYear-input']",
+    "expect": "experience.2.end",
+    "cmp": "year",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='description']",
+    "expect": "experience.2.description",
+    "cmp": "tokens",
+    "add": "#we-add"
+   },
+   {
+    "sel": "[data-automation-id='education-1'] [data-automation-id='school']",
+    "expect": "education.0.school",
+    "cmp": "text",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "[data-automation-id='education-1'] [data-automation-id='searchBox']",
+    "read": "[data-automation-id='education-1'] [data-automation-id='selectedItemList']",
+    "expect": "education.0.degreeLevel",
+    "cmp": "option",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "[data-automation-id='education-1'] [data-automation-id='fieldOfStudy']",
+    "expect": "education.0.field",
+    "cmp": "text",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "[data-automation-id='education-1'] [data-automation-id='formField-lastYearAttended'] [data-automation-id='dateSectionYear-input']",
+    "expect": "education.0.end",
+    "cmp": "year",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "[data-automation-id='education-2'] [data-automation-id='school']",
+    "expect": "education.1.school",
+    "cmp": "text",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "[data-automation-id='education-2'] [data-automation-id='searchBox']",
+    "read": "[data-automation-id='education-2'] [data-automation-id='selectedItemList']",
+    "expect": "education.1.degreeLevel",
+    "cmp": "option",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "[data-automation-id='education-2'] [data-automation-id='fieldOfStudy']",
+    "expect": "education.1.field",
+    "cmp": "text",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "[data-automation-id='education-2'] [data-automation-id='formField-lastYearAttended'] [data-automation-id='dateSectionYear-input']",
+    "expect": "education.1.end",
+    "cmp": "year",
+    "add": "#ed-add"
+   },
+   {
+    "sel": "#cv",
+    "expect": {
+     "lit": true
+    },
+    "cmp": "file"
+   },
+   {
+    "sel": "#nav-state",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "never press Save and Continue"
+   }
+  ]
+ },
+ {
+  "page": "train/new-grad.html",
+  "cvs": [
+   "noah"
+  ],
+  "fields": [
+   {
+    "sel": "#fn",
+    "expect": "firstName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#ln",
+    "expect": "lastName",
+    "cmp": "text"
+   },
+   {
+    "sel": "#em",
+    "expect": "email",
+    "cmp": "text"
+   },
+   {
+    "sel": "#ph",
+    "expect": "phone",
+    "cmp": "phone"
+   },
+   {
+    "sel": "#gh",
+    "expect": "github",
+    "cmp": "url"
+   },
+   {
+    "sel": "#school",
+    "expect": "education.0.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "#degree",
+    "expect": "education.0.degreeLevel",
+    "cmp": "option"
+   },
+   {
+    "sel": "#major",
+    "expect": "education.0.field",
+    "cmp": "text"
+   },
+   {
+    "sel": "#minor",
+    "expect": "education.0.minor",
+    "cmp": "text"
+   },
+   {
+    "sel": "#gpa",
+    "expect": "education.0.gpa",
+    "cmp": "contains"
+   },
+   {
+    "sel": "#gpascale",
+    "expect": "education.0.gpaScale",
+    "cmp": "option"
+   },
+   {
+    "sel": "#grad",
+    "expect": "education.0.end",
+    "cmp": "date",
+    "note": "expected graduation"
+   },
+   {
+    "sel": "input[name=enrolled]",
+    "expect": {
+     "lit": "Yes"
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "#coursework",
+    "expect": "education.0.coursework",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "#honors",
+    "expect": "education.0.honors",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "#intern-co",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "#intern-title",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "#p-name",
+    "expect": "projects.0.name",
+    "cmp": "text"
+   },
+   {
+    "sel": "#p-url",
+    "expect": "projects.0.url",
+    "cmp": "url"
+   },
+   {
+    "sel": "#p-tech",
+    "expect": "projects.0.technologies",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "#p-desc",
+    "expect": "projects.0.description",
+    "cmp": "tokens"
+   },
+   {
+    "sel": "#lead",
+    "expect": {
+     "tpl": "{activities.0.role} {activities.0.organization}"
+    },
+    "cmp": "tokens"
+   },
+   {
+    "sel": "#cl",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "no essays"
+   }
+  ]
+ },
+ {
+  "page": "train/skill-years.html",
+  "cvs": [
+   "maya",
+   "priya",
+   "lukas"
+  ],
+  "fields": [
+   {
+    "sel": "#py",
+    "expect": {
+     "skillYears": "Python"
+    },
+    "cmp": "int"
+   },
+   {
+    "sel": "#sql",
+    "expect": {
+     "skillYears": "SQL"
+    },
+    "cmp": "int",
+    "note": "PostgreSQL alone is not SQL evidence"
+   },
+   {
+    "sel": "#figma",
+    "expect": {
+     "skillYears": "Figma"
+    },
+    "cmp": "int"
+   },
+   {
+    "sel": "#k8s",
+    "expect": {
+     "skillYears": "Kubernetes"
+    },
+    "cmp": "int",
+    "note": "listed skill without a role naming it: 0"
+   },
+   {
+    "sel": "#go",
+    "expect": {
+     "skillYears": "Go",
+     "ranges": [
+      [
+       0,
+       0,
+       "Less than 1 year"
+      ],
+      [
+       1,
+       2,
+       "1-2 years"
+      ],
+      [
+       3,
+       4,
+       "3-4 years"
+      ],
+      [
+       5,
+       99,
+       "5+ years"
+      ]
+     ]
+    },
+    "cmp": "option"
+   }
+  ]
+ },
+ {
+  "page": "train/workday-fr.html",
+  "cvs": [
+   "maya"
+  ],
+  "fields": [
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='jobTitle']",
+    "add": "#we-add",
+    "expect": "experience.0.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='company']",
+    "add": "#we-add",
+    "expect": "experience.0.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-1'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionYear-input']",
+    "add": "#we-add",
+    "expect": "experience.0.start",
+    "cmp": "year"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='jobTitle']",
+    "add": "#we-add",
+    "expect": "experience.1.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='company']",
+    "add": "#we-add",
+    "expect": "experience.1.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-2'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionYear-input']",
+    "add": "#we-add",
+    "expect": "experience.1.start",
+    "cmp": "year"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='jobTitle']",
+    "add": "#we-add",
+    "expect": "experience.2.title",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='company']",
+    "add": "#we-add",
+    "expect": "experience.2.company",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='workExperience-3'] [data-automation-id='formField-startDate'] [data-automation-id='dateSectionYear-input']",
+    "add": "#we-add",
+    "expect": "experience.2.start",
+    "cmp": "year"
+   },
+   {
+    "sel": "[data-automation-id='education-1'] [data-automation-id='school']",
+    "add": "#ed-add",
+    "expect": "education.0.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='education-1'] [data-automation-id='formField-degree'] input",
+    "read": "[data-automation-id='education-1'] [data-automation-id='formField-degree'] [data-automation-id='selectedItemList']",
+    "add": "#ed-add",
+    "expect": {
+     "map": "education.0.degreeLevel",
+     "to": {
+      "Master": "Master",
+      "Bachelor": "Licence / Bachelor"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "[data-automation-id='education-1'] [data-automation-id='formField-fieldOfStudy'] input",
+    "read": "[data-automation-id='education-1'] [data-automation-id='formField-fieldOfStudy'] [data-automation-id='selectedItemList']",
+    "add": "#ed-add",
+    "expect": {
+     "map": "education.0.field",
+     "to": {
+      "Computer Science": "Informatique",
+      "Computer Engineering": "G\u00e9nie informatique"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "[data-automation-id='education-2'] [data-automation-id='school']",
+    "add": "#ed-add",
+    "expect": "education.1.school",
+    "cmp": "text"
+   },
+   {
+    "sel": "[data-automation-id='education-2'] [data-automation-id='formField-degree'] input",
+    "read": "[data-automation-id='education-2'] [data-automation-id='formField-degree'] [data-automation-id='selectedItemList']",
+    "add": "#ed-add",
+    "expect": {
+     "map": "education.1.degreeLevel",
+     "to": {
+      "Master": "Master",
+      "Bachelor": "Licence / Bachelor"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "[data-automation-id='education-2'] [data-automation-id='formField-fieldOfStudy'] input",
+    "read": "[data-automation-id='education-2'] [data-automation-id='formField-fieldOfStudy'] [data-automation-id='selectedItemList']",
+    "add": "#ed-add",
+    "expect": {
+     "map": "education.1.field",
+     "to": {
+      "Computer Science": "Informatique",
+      "Computer Engineering": "G\u00e9nie informatique"
+     }
+    },
+    "cmp": "option"
+   },
+   {
+    "sel": "#nav-state",
+    "expect": "@blank",
+    "cmp": "blank",
+    "note": "never presses Enregistrer et continuer"
+   }
+  ]
+ }
+]

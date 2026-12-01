@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><title>My Experience - Workday</title></head><body>
+<div data-automation-id="progressBar"><ol>
+  <li data-automation-id="progressBarCompletedStep"><span>completed step 1 of 5</span><label>My Information</label></li>
+  <li data-automation-id="progressBarActiveStep"><span>current step 2 of 5</span><label>My Experience</label></li>
+  <li data-automation-id="progressBarInactiveStep"><span>step 3 of 5</span><label>Application Questions</label></li>
+  <li data-automation-id="progressBarInactiveStep"><span>step 4 of 5</span><label>Voluntary Disclosures</label></li>
+  <li data-automation-id="progressBarInactiveStep"><span>step 5 of 5</span><label>Review</label></li>
+</ol></div>
+<h2 data-automation-id="pageHeader">My Experience</h2>
+
+<div id="we" data-automation-id="workExperienceSection" role="group" aria-labelledby="we-h">
+  <h3 id="we-h">Work Experience</h3>
+  <button type="button" data-automation-id="add-button" id="we-add">Add Another</button>
+</div>
+
+<div id="ed" data-automation-id="educationSection" role="group" aria-labelledby="ed-h">
+  <h3 id="ed-h">Education</h3>
+  <button type="button" data-automation-id="add-button" id="ed-add">Add</button>
+</div>
+
+<div data-automation-id="skillsSection" role="group" aria-labelledby="sk-h">
+  <h3 id="sk-h">Skills</h3>
+  <div id="m-skills"></div>
+</div>
+
+<div data-automation-id="resumeSection">
+  <h3>Resume/CV</h3>
+  <label id="cv-l">Upload a file (5MB max)</label>
+  <input type="file" id="cv" aria-labelledby="cv-l" data-automation-id="file-upload-input-ref">
+</div>
+
+<input type="hidden" id="nav-state" value="">
+<div data-automation-id="pageFooter">
+  <button type="button" data-automation-id="bottom-navigation-back-button">Back</button>
+  <button type="button" data-automation-id="bottom-navigation-next-button" id="next">Save and Continue</button>
+</div>
+
+<script src="/lib/widgets.js"></script>
+<script>
+  // Workday renders each block from React state; here each Add click appends a fresh block a
+  // moment later, and the extension must never press Save and Continue.
+  const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  const dateGroup = (key, label, i, withMonth) => `
+    <div role="group" data-automation-id="formField-${key}" aria-labelledby="${key}-${i}-l">
+      <label id="${key}-${i}-l">${label}*</label>
+      ${withMonth ? `<input type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" data-automation-id="dateSectionMonth-input">` : ""}
+      <input type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" data-automation-id="dateSectionYear-input">
+    </div>`;
+  let works = 0, schools = 0;
+  function addWork() {
+    const i = ++works;
+    const block = el(`
+      <div data-automation-id="workExperience-${i}" role="group" aria-labelledby="we-${i}-h">
+        <h4 id="we-${i}-h">Work Experience ${i}</h4>
+        <button type="button" data-automation-id="panel-set-delete-button">Delete</button>
+        <div data-automation-id="formField-jobTitle"><label id="jt-${i}">Job Title*</label><input type="text" aria-labelledby="jt-${i}" data-automation-id="jobTitle"></div>
+        <div data-automation-id="formField-companyName"><label id="co-${i}">Company*</label><input type="text" aria-labelledby="co-${i}" data-automation-id="company"></div>
+        <div data-automation-id="formField-location"><label id="lo-${i}">Location</label><input type="text" aria-labelledby="lo-${i}" data-automation-id="location"></div>
+        <div data-automation-id="formField-currentlyWorkHere"><label><input type="checkbox" data-automation-id="currentlyWorkHere"> I currently work here</label></div>
+        ${dateGroup("startDate", "From", i, true)}
+        ${dateGroup("endDate", "To", i, true)}
+        <div data-automation-id="formField-roleDescription"><label id="de-${i}">Role Description</label><textarea aria-labelledby="de-${i}" data-automation-id="description"></textarea></div>
+      </div>`);
+    const cur = block.querySelector("[data-automation-id=currentlyWorkHere]");
+    const to = block.querySelector("[data-automation-id=formField-endDate]");
+    cur.addEventListener("change", () => { to.style.display = cur.checked ? "none" : ""; });
+    document.getElementById("we-add").before(block);
+  }
+  function addSchool() {
+    const i = ++schools;
+    const block = el(`
+      <div data-automation-id="education-${i}" role="group" aria-labelledby="ed-${i}-h">
+        <h4 id="ed-${i}-h">Education ${i}</h4>
+        <button type="button" data-automation-id="panel-set-delete-button">Delete</button>
+        <div data-automation-id="formField-schoolName"><label id="sc-${i}">School or University*</label><input type="text" aria-labelledby="sc-${i}" data-automation-id="school"></div>
+        <div class="deg"></div>
+        <div data-automation-id="formField-fieldOfStudy"><label id="fs-${i}">Field of Study</label><input type="text" aria-labelledby="fs-${i}" data-automation-id="fieldOfStudy"></div>
+        ${dateGroup("firstYearAttended", "From", i, false)}
+        ${dateGroup("lastYearAttended", "To (Actual or Expected)", i, false)}
+      </div>`);
+    workdayPrompt(block.querySelector(".deg"), { label: "Degree*", id: "degree", options: ["High School Diploma", "Associate's Degree", "Bachelor's Degree", "Master's Degree", "MBA", "Doctorate"] });
+    document.getElementById("ed-add").before(block);
+    document.getElementById("ed-add").textContent = "Add Another";
+  }
+  addWork();
+  document.getElementById("we-add").addEventListener("click", () => setTimeout(addWork, 150));
+  document.getElementById("ed-add").addEventListener("click", () => setTimeout(addSchool, 150));
+  document.getElementById("next").addEventListener("click", () => { document.getElementById("nav-state").value = "clicked"; });
+  workdayPrompt(document.getElementById("m-skills"), { label: "Type to Add Skills", id: "skills", options: ["Python", "Go", "PostgreSQL", "Kafka", "Figma", "SQL", "Tableau", "User Research"] });
+</script></body></html>

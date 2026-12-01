@@ -1,0 +1,45 @@
+{
+  "id": "lukas",
+  "file": "Lukas_Brandt_Lebenslauf_CV.pdf",
+  "template": "classic",
+  "firstName": "Lukas",
+  "lastName": "Brandt",
+  "fullName": "Lukas Brandt",
+  "email": "lukas.brandt@example.org",
+  "phone": "+49 30 5550 1234",
+  "phoneNational": "030 5550 1234",
+  "phoneCountryCode": "+49",
+  "city": "Berlin",
+  "region": "Berlin",
+  "regionCode": "BE",
+  "postalCode": "10115",
+  "country": "Germany",
+  "linkedin": "https://linkedin.com/in/lukasbrandt",
+  "github": null,
+  "website": "https://lukasbrandt.design",
+  "headline": "Senior Product Designer",
+  "yearsExperience": 7,
+  "summary": "Product designer focused on mobility and logistics products, from research to shipped interfaces.",
+  "experience": [
+    {"title": "Senior Product Designer", "company": "Kontor Mobility GmbH", "location": "Berlin, Germany", "start": "2022-02", "end": null, "current": true,
+     "description": "Own the end-to-end design of the rider app used by two million people. Run weekly usability studies and maintain the Figma design system shared by six product teams."},
+    {"title": "Product Designer", "company": "Feldpost", "location": "Hamburg, Germany", "start": "2019-09", "end": "2022-01", "current": false,
+     "description": "Designed onboarding and checkout flows for a B2B logistics platform, raising trial conversion by 18%."},
+    {"title": "UX Design Intern", "company": "Studio Nord", "location": "Hamburg, Germany", "start": "2018-03", "end": "2018-08", "current": false,
+     "description": "Produced wireframes and prototypes for client websites."}
+  ],
+  "education": [
+    {"school": "Hochschule für Gestaltung Schwäbisch Gmünd", "degree": "B.A. Interaction Design", "degreeLevel": "Bachelor", "field": "Interaction Design", "start": "2015", "end": "2019", "gpa": "1.7"}
+  ],
+  "skills": ["Figma", "User research", "Prototyping", "Design systems", "Usability testing"],
+  "languages": [{"language": "German", "level": "Native"}, {"language": "English", "level": "Fluent (C1)"}, {"language": "French", "level": "Basic (A2)"}],
+  "certifications": [],
+  "facts": {"authorized": "No", "sponsorship": "Yes", "relocate": "Yes", "salary": "95000", "notice": "3 months"},
+  "extras": [
+    {"label": "Legally authorized to work in the United States", "value": "No (German citizen, EU work rights only)"},
+    {"label": "Requires visa sponsorship for US roles", "value": "Yes"},
+    {"label": "Willing to relocate", "value": "Yes"},
+    {"label": "Salary expectation for US roles", "value": "95000 USD"},
+    {"label": "Notice period", "value": "3 months"}
+  ]
+}

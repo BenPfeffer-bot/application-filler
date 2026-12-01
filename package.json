@@ -1,0 +1,43 @@
+{
+  "name": "application-filler",
+  "version": "0.1.0",
+  "description": "Chrome extension that fills job applications from your CV",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "guard": "npm run --silent typecheck && npm run --silent test -- --reporter=dot && npm run --silent build && npm run --silent test:browser",
+    "test:browser": "node tests/browser/security.browser.ts",
+    "release": "node scripts/release.mjs",
+    "bench": "node --env-file-if-exists=.env bench/run.ts --set train",
+    "bench:holdout": "node --env-file-if-exists=.env bench/run.ts --set holdout",
+    "bench:portals": "node --env-file-if-exists=.env bench/run.ts --set portals",
+    "bench:oracle": "node bench/run.ts --set all --mode oracle",
+    "bench:noop": "node bench/run.ts --set all --mode noop",
+    "make:cvs": "node bench/scripts/make-cvs.ts",
+    "install-host": "node native-host/install.mjs",
+    "bench:undo": "node bench/run.ts --set all --check-undo",
+    "bench:memory": "node bench/run.ts --set memory",
+    "bench:drafts": "node bench/drafts.ts",
+    "bench:suggest": "node bench/suggest.ts",
+    "bench:choices": "node bench/choices.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "mammoth": "^1.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^26.6.6",
+    "docx": "^9.16.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  },
+  "private": true,
+  "license": "MIT"
+}

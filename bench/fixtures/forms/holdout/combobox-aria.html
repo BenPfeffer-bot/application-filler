@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Apply · Fieldnote (Ashby)</title></head><body>
+<h1>Junior Product Analyst</h1>
+<form>
+  <div id="m-country"></div>
+  <div id="m-school"></div>
+  <div id="m-level"></div>
+  <div id="m-pronouns"></div>
+</form>
+<script src="/lib/widgets.js"></script>
+<script>
+  ariaCombo(document.getElementById("m-country"), { label: "Where do you currently live?", name: "residence", options: ["Canada", "Germany", "Netherlands", "Spain", "United Kingdom", "United States"] });
+  ariaCombo(document.getElementById("m-school"), { label: "School", name: "school", options: ["Hochschule für Gestaltung Schwäbisch Gmünd", "Stanford University", "Technische Universität Berlin", "The University of Texas at Austin", "University of California, Berkeley", "University of Toronto", "University of Waterloo"] });
+  listboxButton(document.getElementById("m-level"), { label: "Education level", id: "eduLevel", options: ["Secondary", "Bachelor's or equivalent", "Master's or equivalent", "Doctoral"] });
+  listboxButton(document.getElementById("m-pronouns"), { label: "Pronouns (optional)", id: "pronouns", options: ["she/her", "he/him", "they/them", "Prefer not to say"] });
+</script></body></html>

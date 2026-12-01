@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Application</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  ul[role="listbox"] { border: 1px solid #999; }
+</style></head><body>
+<h1>Application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script src="/lib/orders.js"></script>
+<script>
+  // A page script moves the focus during the Fill: one second after the next question is opened,
+  // it focuses a dropdown answered before, which opens its own list on focus (in the body, named
+  // by nothing). That list holds Yes and No; the next question's own list takes 3 s.
+  const c = window.choices;
+  const o = window.orders;
+  c.page(c.ariaCombo, {
+    special() {
+      const earlier = o.opensOnFocus({ label: "Have you used our app?", options: ["Yes", "No"], want: "No", cases: ["opens on focus", "focused by a page script"] });
+      o.slowList({ label: "Would you recommend it?", options: ["No", "Yes"], want: "Yes", cases: ["own list takes 3 s", "page moves the focus while it waits"] });
+      const next = document.querySelector('[data-fixture]:last-child button');
+      next.addEventListener("click", () => setTimeout(() => earlier.focus(), 1000));
+    },
+  });
+</script></body></html>

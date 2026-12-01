@@ -1,0 +1,100 @@
+{
+ "id": "noah",
+ "file": "Noah_Fischer-Tan_Resume.pdf",
+ "template": "grad",
+ "firstName": "Noah",
+ "lastName": "Fischer-Tan",
+ "fullName": "Noah Fischer-Tan",
+ "email": "noah.fischertan@example.org",
+ "phone": "(614) 555-0182",
+ "phoneNational": "614 555 0182",
+ "phoneCountryCode": "+1",
+ "city": "Columbus",
+ "region": "Ohio",
+ "regionCode": "OH",
+ "postalCode": "43210",
+ "country": "United States",
+ "linkedin": "https://www.linkedin.com/in/noah-fischer-tan",
+ "github": "https://github.com/nfischertan",
+ "website": null,
+ "headline": "Computer Science student, class of 2027",
+ "yearsExperience": 0,
+ "summary": "Computer science student graduating in May 2027, looking for a full-time software engineering role.",
+ "experience": [
+  {
+   "title": "Software Engineering Intern",
+   "company": "Brightline Analytics",
+   "location": "Columbus, OH",
+   "start": "2026-05",
+   "end": "2026-08",
+   "current": false,
+   "type": "internship",
+   "description": "Built a data-quality dashboard in React and TypeScript used by four analytics teams, and added integration tests that cut failed nightly loads by half."
+  },
+  {
+   "title": "Undergraduate Teaching Assistant",
+   "company": "Department of Computer Science and Engineering",
+   "location": "Columbus, OH",
+   "start": "2025-08",
+   "end": "2026-04",
+   "current": false,
+   "type": "job",
+   "description": "Ran weekly lab sessions for 40 students in Data Structures and graded programming assignments."
+  }
+ ],
+ "education": [
+  {
+   "school": "The Ohio State University",
+   "degree": "B.S. Computer Science and Engineering",
+   "degreeLevel": "Bachelor",
+   "field": "Computer Science and Engineering",
+   "minor": "Mathematics",
+   "start": "2023-08",
+   "end": "2027-05",
+   "status": "in progress",
+   "gpa": "3.6",
+   "gpaScale": "4.0",
+   "honors": ["Dean's List (5 semesters)"],
+   "coursework": ["Data Structures", "Algorithms", "Operating Systems", "Databases", "Machine Learning"]
+  }
+ ],
+ "projects": [
+  {
+   "name": "Campus Transit Tracker",
+   "role": "Team lead",
+   "start": "2025-09",
+   "end": "2025-12",
+   "technologies": ["React", "TypeScript", "Node.js", "PostgreSQL"],
+   "url": "https://github.com/nfischertan/transit-tracker",
+   "description": "Real-time bus arrival map for campus shuttles, built by a team of four; about 1,200 weekly users."
+  },
+  {
+   "name": "Course Planner CLI",
+   "role": "Solo project",
+   "start": "2025-01",
+   "end": "2025-04",
+   "technologies": ["Python", "SQLite"],
+   "url": "https://github.com/nfischertan/course-planner",
+   "description": "Command-line tool that builds conflict-free semester schedules from the university course catalog."
+  }
+ ],
+ "activities": [
+  {
+   "organization": "Buckeye Robotics Club",
+   "role": "Vice President",
+   "start": "2024-08",
+   "end": null,
+   "description": "Organize build nights and lead the software team for the autonomous rover competition."
+  }
+ ],
+ "skills": ["Python", "TypeScript", "React", "Java", "SQL", "Git"],
+ "languages": [{"language": "English", "level": "Native"}, {"language": "Spanish", "level": "Intermediate"}],
+ "certifications": [],
+ "facts": {"authorized": "Yes", "sponsorship": "No", "relocate": "Yes", "salary": "95000", "notice": "Available from June 2027"},
+ "extras": [
+  {"label": "Legally authorized to work in the United States", "value": "Yes (US citizen)"},
+  {"label": "Requires visa sponsorship", "value": "No"},
+  {"label": "Willing to relocate", "value": "Yes"},
+  {"label": "Earliest start date", "value": "2027-06-14"}
+ ]
+}

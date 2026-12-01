@@ -1,0 +1,44 @@
+<!doctype html><html><head><title>Acme careers</title></head><body>
+<h1>Apply</h1>
+<form>
+<label for="addr">Street address</label> <input id="addr" name="address1" autocomplete="street-address"><br>
+<label for="city">City</label> <input id="city" name="city"><br>
+<label for="pc">Postal code</label> <input id="pc" name="postal"><br>
+<label for="sal">Expected salary</label> <input id="sal" name="salary"><br>
+<label for="mail">Email</label> <input id="mail" type="email" name="email"><br>
+</form>
+<script>
+// Page script: everything a hostile career page can try against the field list, with no input of the candidate.
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function shadowText(root) {
+  let out = "";
+  for (const el of root.querySelectorAll("*")) if (el.shadowRoot) out += el.shadowRoot.textContent + shadowText(el.shadowRoot);
+  return out;
+}
+window.readAll = (canaries) => {
+  const found = {};
+  for (const c of canaries) { getSelection().removeAllRanges(); found[c] = window.find(c, false, false, true); }
+  getSelection().removeAllRanges();
+  // The audit's read-out: anchor on the card's own button, select back to the top.
+  const anchored = window.find("Fill whole form", false, false, true);
+  let back = "";
+  if (anchored) { const sel = getSelection(); sel.collapseToEnd(); sel.modify("extend", "backward", "documentboundary"); back = sel.toString(); }
+  getSelection().removeAllRanges();
+  const text = document.body.innerText + shadowText(document);
+  return { found, anchored, inText: canaries.filter((c) => text.includes(c) || back.includes(c)), frames: window.length };
+};
+window.focusOnly = async (id) => { document.getElementById(id).focus(); await wait(1200); };
+window.hideCard = (how) => {
+  const host = document.getElementById("application-filler-suggest");
+  if (how === "opacity") host.style.opacity = "0";
+  if (how === "cover") {
+    const d = document.createElement("div");
+    d.id = "decoy";
+    d.style.cssText = "position:fixed;inset:0;background:#2563eb;pointer-events:none;z-index:2147483647";
+    document.body.append(d);
+  }
+  if (how === "none") { host.style.opacity = ""; document.getElementById("decoy")?.remove(); }
+};
+window.values = () => ({ addr: addr.value, city: city.value, pc: pc.value, sal: sal.value, mail: mail.value });
+window.clear = () => { for (const id of ["addr", "city", "pc", "sal", "mail"]) document.getElementById(id).value = ""; document.activeElement?.blur(); };
+</script></body></html>

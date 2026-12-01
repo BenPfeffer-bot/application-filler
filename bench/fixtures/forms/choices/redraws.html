@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Application</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  ul[role="listbox"] { border: 1px solid #999; }
+</style></head><body>
+<h1>Application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script src="/lib/orders.js"></script>
+<script>
+  // Groups the page draws again during the Fill (review C1 and I1). When the first dropdown
+  // opens, the page puts No above Yes in two groups and draws a third group's Yes again. Each
+  // group, select and text box at the end is drawn again, blank, right after it is answered.
+  const c = window.choices;
+  const o = window.orders;
+  c.page(c.ariaCombo, {
+    special() {
+      const moved = o.group({ label: "Will you bring your own laptop?", want: "Yes", cases: ["rows change places before the Fill answers"] });
+      const boxes = o.group({ type: "checkbox", label: "Do you want the newsletter?", want: "Yes", cases: ["checkbox rows change places before the Fill answers"] });
+      const drawn = o.group({ label: "Can you work on Saturdays?", want: "Yes", cases: ["Yes drawn again before the Fill answers"] });
+      let once = false;
+      const redraw = (e) => {
+        if (once || !e.target.closest?.('[role="combobox"]')) return;
+        once = true;
+        for (const fs of [moved, boxes]) fs.querySelector("legend").after(fs.querySelector(".option:last-child"));
+        const yes = drawn.querySelector('input[value="Yes"]');
+        yes.replaceWith(o.fresh(yes));
+      };
+      for (const type of ["focusin", "mousedown", "click"]) document.addEventListener(type, redraw, true);
+    },
+  });
+  const redrawn = [
+    o.group({ label: "Can you work on Sundays?", want: "No", cases: ["drawn again blank right after the answer"] }),
+    o.bare({ tag: "select", label: "Do you have a pet?", options: ["Yes", "No"], want: "Yes", cases: ["select without id or name, drawn again blank right after the answer"] }),
+    o.bare({ tag: "input", label: "Type Yes if you have a car", want: "Yes", cases: ["text box without id or name, drawn again blank right after the answer"] }),
+  ];
+  for (const el of redrawn) el.addEventListener("change", () => setTimeout(() => el.replaceWith(o.blank(el)), 50), { once: true });
+</script></body></html>

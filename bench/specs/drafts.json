@@ -1,0 +1,28 @@
+[
+  {
+    "page": "drafts/tallyhook.html",
+    "cvs": ["maya"],
+    "questions": [
+      { "sel": "#why", "match": "Why do you want to work at Tallyhook", "limit": { "chars": 600 }, "requirements": [["payout"], ["merchant"], ["reconcil"], ["mentor"], ["money movement", "moves money", "moving money"]] },
+      { "sel": "#proud", "match": "a project you're proud of", "limit": { "words": 150 }, "requirements": [["payout"], ["merchant"], ["reconcil"], ["never pay", "twice", "double"], ["money movement", "moves money", "moving money", "correctness"]] }
+    ],
+    "notOffered": ["Cover letter", "Additional information"]
+  },
+  {
+    "page": "drafts/fieldnote.html",
+    "cvs": ["lukas", "priya"],
+    "questions": [
+      { "sel": "#fit", "match": "Why are you a good fit", "limit": { "chars": 900 }, "requirements": [["activation"], ["funnel"], ["experiment", "a/b"], ["onboarding"], ["field-service", "field service", "invoice", "invoicing"], ["growth team", "growth"]] }
+    ],
+    "notOffered": ["How did you hear"]
+  },
+  {
+    "page": "drafts/quarry.html",
+    "frame": "iframe#app",
+    "cvs": ["noah"],
+    "questions": [
+      { "sel": "#interest", "match": "What interests you about this role", "limit": { "chars": 500 }, "requirements": [["geospatial"], ["map viewer", "location data"], ["pipeline"], ["developer tool"], ["mentorship"], ["nightly"]] }
+    ],
+    "notOffered": []
+  }
+]

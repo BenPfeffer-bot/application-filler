@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Application Filler</title>
+    <link rel="stylesheet" href="../ui.css" />
+  </head>
+  <body class="popup">
+    <header class="pop-head">
+      <img src="../icons/icon-32.png" alt="" width="26" height="26" />
+      <h1>Application Filler</h1>
+      <a href="#" id="options">Settings</a>
+    </header>
+    <div class="pop-body">
+      <div class="who-line" id="who"><span class="doc" aria-hidden="true"></span><div><b id="whoName">Checking setup…</b><span id="whoSub"></span></div></div>
+      <div id="consent" class="confirm" role="group" aria-labelledby="consentTitle" hidden>
+        <p id="consentTitle"><b>Before anything goes to Claude</b></p>
+        <p id="consentText" class="small"></p>
+        <button id="consentYes" class="primary" type="button">Allow sending to Claude</button>
+        <p class="small muted">Or turn sending off in Settings to fill simple fields only.</p>
+      </div>
+      <button id="fill" class="primary" disabled>Fill this application</button>
+      <div class="tally" id="tally" hidden>
+        <div><b id="tFilled">0</b><span>filled</span></div>
+        <div id="tCheckBox"><b id="tCheck">0</b><span>to check</span></div>
+        <div><b id="tOpen">0</b><span>open questions</span></div>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <label class="site-toggle" id="siteRow" hidden>
+        <input type="checkbox" id="siteOn" role="switch" />
+        <span><b>Suggest on <span id="siteName"></span></b><span id="siteHint">A card under blank fields offers what you've filled before.</span></span>
+      </label>
+    </div>
+    <p class="pop-foot">Check every field in the panel on the page. Nothing is submitted for you.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>

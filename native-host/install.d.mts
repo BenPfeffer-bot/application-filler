@@ -1,0 +1,10 @@
+export declare const HOST_NAME: string;
+export declare function unpackedExtensionId(dir: string): string;
+export declare function allowedIds(extra?: string[], dev?: boolean): string[];
+export declare function stableNode(execPath: string, onPath?: string[], exists?: (p: string) => boolean): string;
+export declare function writeLauncher(dir?: string): string;
+export declare function pickClaude(candidates: string[]): string;
+export declare function hostManifest(launcher: string, ids: string[]): Record<string, unknown>;
+export declare function registerIn(dir: string, launcher: string, ids?: string[]): void;
+export declare function parseArgs(args: string[]): { ids: string[]; dev: boolean };
+export declare function browserDirs(home?: string, os?: string): Array<{ browser: string; root: string }>;

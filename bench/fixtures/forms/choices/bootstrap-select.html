@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Candidate form</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  .bootstrap-select { position: relative; }
+  .bootstrap-select > select { position: absolute !important; bottom: 0; left: 50%; display: block !important; width: 0.5px !important; height: 100% !important; padding: 0 !important; opacity: 0 !important; border: none; z-index: 0 !important; }
+  .dropdown-menu { display: none; } .dropdown-menu.show { display: block; position: absolute; z-index: 10; background: #fff; border: 1px solid #999; }
+  .bootstrap-select .dropdown-menu.inner { display: block; position: static; }
+</style></head><body>
+<h1>Your application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script>
+  const c = window.choices;
+  c.page(c.bootstrapSelect, {
+    special() {
+      c.bootstrapSelect({ label: "Gender", options: ["Male", "Female", "N/D"] });
+      c.bootstrapSelect({ label: "Country of residence", options: ["United States Minor Outlying Islands", "United Kingdom", "United States of America"], want: "United States", accept: ["United States of America"], cases: ["near-identical options"] });
+    },
+  });
+</script></body></html>

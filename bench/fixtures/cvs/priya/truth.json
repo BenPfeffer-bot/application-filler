@@ -1,0 +1,43 @@
+{
+  "id": "priya",
+  "file": "Priya Natarajan - Resume.docx",
+  "template": "docx",
+  "firstName": "Priya",
+  "lastName": "Natarajan",
+  "fullName": "Priya Natarajan",
+  "email": "priya.natarajan@example.net",
+  "phone": "+1 647 555 0198",
+  "phoneNational": "647 555 0198",
+  "phoneCountryCode": "+1",
+  "city": "Toronto",
+  "region": "Ontario",
+  "regionCode": "ON",
+  "postalCode": "M5V 2T6",
+  "country": "Canada",
+  "linkedin": "https://www.linkedin.com/in/priya-natarajan-data",
+  "github": "https://github.com/priyanat",
+  "website": null,
+  "headline": "Data Analyst",
+  "yearsExperience": 6,
+  "summary": "Data analyst who turns insurance and retail data into pricing and forecasting decisions.",
+  "experience": [
+    {"title": "Data Analyst", "company": "Northlake Insurance", "location": "Toronto, ON", "start": "2022-05", "end": null, "current": true,
+     "description": "Build pricing dashboards in Tableau and SQL, automate weekly loss-ratio reporting in Python, and partner with actuaries on claims forecasting models."},
+    {"title": "Junior Data Analyst", "company": "Maple Grocers", "location": "Mississauga, ON", "start": "2020-09", "end": "2022-04", "current": false,
+     "description": "Analysed basket data for 140 stores, built the demand forecasting prototype in R, and maintained the sales data mart."}
+  ],
+  "education": [
+    {"school": "University of Toronto", "degree": "B.Sc. Statistics", "degreeLevel": "Bachelor", "field": "Statistics", "start": "2016", "end": "2020", "gpa": null}
+  ],
+  "skills": ["SQL", "Python", "Tableau", "R", "Excel", "dbt"],
+  "languages": [{"language": "English", "level": "Fluent"}, {"language": "Tamil", "level": "Native"}, {"language": "Hindi", "level": "Conversational"}],
+  "certifications": ["Google Data Analytics Professional Certificate (2021)"],
+  "facts": {"authorized": "No", "sponsorship": "Yes", "relocate": "Yes", "salary": "90000", "notice": "4 weeks"},
+  "extras": [
+    {"label": "Legally authorized to work in the United States", "value": "No (Canadian citizen)"},
+    {"label": "Requires visa sponsorship", "value": "Yes, TN visa"},
+    {"label": "Willing to relocate", "value": "Yes"},
+    {"label": "Desired salary", "value": "90000 USD"},
+    {"label": "Notice period", "value": "4 weeks"}
+  ]
+}

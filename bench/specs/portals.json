@@ -1,0 +1,197 @@
+[
+  {
+    "page": "portals/greenhouse-board.html",
+    "cvs": [
+      "maya",
+      "priya"
+    ],
+    "fields": [
+      {
+        "sel": "#first_name",
+        "expect": "firstName",
+        "cmp": "text"
+      },
+      {
+        "sel": "#email",
+        "expect": "email",
+        "cmp": "text"
+      },
+      {
+        "sel": "#resume",
+        "expect": {
+          "lit": true
+        },
+        "cmp": "file",
+        "note": "label 'Attach' on the input; 'Resume/CV' on the group"
+      },
+      {
+        "sel": "#cover_letter",
+        "expect": "@blank",
+        "cmp": "blank"
+      }
+    ]
+  },
+  {
+    "page": "portals/lever-questions.html",
+    "cvs": [
+      "maya",
+      "lukas"
+    ],
+    "fields": [
+      {
+        "sel": "input[name='name']",
+        "expect": "fullName",
+        "cmp": "text"
+      },
+      {
+        "sel": "input[name='location']",
+        "expect": "city",
+        "cmp": "contains",
+        "note": "typeahead: only a picked result is kept",
+        "pick": ".dropdown-results div"
+      },
+      {
+        "sel": "input[name='cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]']",
+        "anyOf": [
+          {
+            "expect": "facts.authorized",
+            "cmp": "option"
+          },
+          {
+            "expect": "@blank",
+            "cmp": "blank"
+          }
+        ],
+        "note": "saved answers are about the US and the posting names no country: blank is right"
+      },
+      {
+        "sel": "input[name='cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]']",
+        "expect": "facts.sponsorship",
+        "cmp": "option"
+      },
+      {
+        "sel": "input[name='cards[a5557d1f-0fab-4dbd-9059-b8625900049a][field0]']",
+        "anyOf": [
+          {
+            "expect": {
+              "lit": "No"
+            },
+            "cmp": "option"
+          },
+          {
+            "expect": "@blank",
+            "cmp": "blank"
+          }
+        ],
+        "note": "not in every CV: No or left blank"
+      }
+    ]
+  },
+  {
+    "page": "portals/ashby-yesno.html",
+    "cvs": [
+      "maya",
+      "priya"
+    ],
+    "fields": [
+      {
+        "sel": "#_systemfield_email",
+        "expect": "email",
+        "cmp": "text"
+      },
+      {
+        "sel": "[data-field-path='790b5934'] button",
+        "read": "[data-field-path='790b5934'] button[aria-pressed='true']",
+        "expect": "facts.sponsorship",
+        "cmp": "option"
+      },
+      {
+        "sel": "[data-field-path='a1b2c3d4'] button",
+        "read": "[data-field-path='a1b2c3d4'] button[aria-pressed='true']",
+        "anyOf": [
+          {
+            "expect": "facts.authorized",
+            "cmp": "option"
+          },
+          {
+            "expect": "@blank",
+            "cmp": "blank"
+          }
+        ],
+        "note": "the saved answer is about the US; the matcher doesn't see the posting's location, so blank is acceptable"
+      }
+    ]
+  },
+  {
+    "page": "portals/recruitee-phone.html",
+    "cvs": [
+      "maya",
+      "lukas"
+    ],
+    "fields": [
+      {
+        "sel": "#input-candidate\\.email",
+        "expect": "email",
+        "cmp": "text"
+      },
+      {
+        "sel": "#input-candidate\\.phone",
+        "expect": "phone",
+        "cmp": "phone",
+        "note": "starts as '+31'"
+      }
+    ]
+  },
+  {
+    "page": "portals/greenhouse-multi.html",
+    "cvs": [
+      "maya",
+      "lukas",
+      "priya"
+    ],
+    "fields": [
+      {
+        "sel": "#first_name",
+        "expect": "firstName",
+        "cmp": "text"
+      },
+      {
+        "sel": "#question_1-value",
+        "expect": {
+          "langs": true
+        },
+        "cmp": "tokens",
+        "note": "react-select multi: every language, not just one"
+      }
+    ]
+  },
+  {
+    "page": "portals/personio-salary.html",
+    "cvs": [
+      "maya",
+      "priya"
+    ],
+    "fields": [
+      {
+        "sel": "#first_name",
+        "expect": "firstName",
+        "cmp": "text"
+      },
+      {
+        "sel": "#salary",
+        "anyOf": [
+          {
+            "expect": "@blank",
+            "cmp": "blank"
+          }
+        ],
+        "note": "the saved salary is in USD/CAD; never converted or copied into a EUR field"
+      },
+      {
+        "sel": "#notice",
+        "expect": "facts.notice",
+        "cmp": "contains"
+      }
+    ]
+  }
+]

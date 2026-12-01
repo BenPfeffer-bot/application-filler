@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Apply - Quillstack</title></head><body>
+<h1>Apply to Quillstack</h1><p>Data &amp; Engineering roles</p>
+<div id="root"></div>
+<script>
+// Mimics React's controlled inputs: the component state is the source of truth, an instance-level
+// value tracker hides programmatic `el.value = x` writes, and a re-render restores state.
+const state = {};
+const fields = [
+  ["firstName", "First name", "text"], ["lastName", "Last name", "text"], ["email", "Email", "email"],
+  ["phone", "Phone", "tel"], ["city", "City", "text"], ["linkedin", "LinkedIn URL", "url"],
+  ["years", "Years of professional experience", "number"], ["title", "Current job title", "text"],
+];
+const proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+const root = document.getElementById("root");
+const form = document.createElement("form");
+for (const [key, label, type] of fields) {
+  state[key] = "";
+  const wrap = document.createElement("div");
+  wrap.className = "css-1x9q2rf";
+  const lab = document.createElement("label");
+  lab.textContent = label;
+  lab.htmlFor = "input-" + key;
+  const el = document.createElement("input");
+  el.id = "input-" + key; el.type = type;
+  let tracked = "";
+  Object.defineProperty(el, "value", { configurable: true, get() { return proto.get.call(this); }, set(v) { tracked = String(v); proto.set.call(this, v); } });
+  el.addEventListener("input", () => { const v = proto.get.call(el); if (v === tracked) return; tracked = v; state[key] = v; });
+  el._render = () => { if (proto.get.call(el) !== state[key]) { proto.set.call(el, state[key]); tracked = state[key]; } };
+  wrap.append(lab, el); form.append(wrap);
+}
+root.append(form);
+setInterval(() => form.querySelectorAll("input").forEach((el) => el._render()), 100);
+</script></body></html>

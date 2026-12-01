@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Application - Experience and Education</title></head><body>
+<h1>Your background</h1>
+<form>
+<h2>Work experience</h2>
+<section class="block">
+  <h3>Experience 1</h3>
+  <label for="e1-title">Job title</label><input id="e1-title" name="experience[0][title]">
+  <label for="e1-company">Company</label><input id="e1-company" name="experience[0][company]">
+  <label for="e1-start">Start date</label><input id="e1-start" type="month" name="experience[0][start]">
+  <label for="e1-end">End date</label><input id="e1-end" type="month" name="experience[0][end]">
+  <label><input id="e1-current" type="checkbox" name="experience[0][current]"> I currently work here</label>
+  <label for="e1-desc">Description</label><textarea id="e1-desc" name="experience[0][description]"></textarea>
+</section>
+<section class="block">
+  <h3>Experience 2</h3>
+  <label for="e2-title">Job title</label><input id="e2-title" name="experience[1][title]">
+  <label for="e2-company">Company</label><input id="e2-company" name="experience[1][company]">
+  <label for="e2-start">Start date</label><input id="e2-start" type="month" name="experience[1][start]">
+  <label for="e2-end">End date</label><input id="e2-end" type="month" name="experience[1][end]">
+  <label><input id="e2-current" type="checkbox" name="experience[1][current]"> I currently work here</label>
+  <label for="e2-desc">Description</label><textarea id="e2-desc" name="experience[1][description]"></textarea>
+</section>
+<h2>Education</h2>
+<section class="block">
+  <label for="ed-school">School or university</label><input id="ed-school" name="education[0][school]">
+  <label for="ed-degree">Degree</label><select id="ed-degree" name="education[0][degree]"><option value="">Choose…</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate (PhD)</option><option>Other</option></select>
+  <label for="ed-field">Field of study</label><input id="ed-field" name="education[0][field]">
+  <label for="ed-year">Graduation year</label><select id="ed-year" name="education[0][year]"><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option></select>
+</section>
+<button type="submit">Next</button>
+</form></body></html>

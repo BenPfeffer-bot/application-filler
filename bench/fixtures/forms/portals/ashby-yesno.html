@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Product Engineer @ Northwind</title>
+<style>._input_1svni_78{display:none}button[aria-pressed=true]{background:#222;color:#fff}</style></head><body>
+<!-- Markup modelled on jobs.ashbyhq.com (2026-11): Yes/No questions are two aria-pressed buttons plus a hidden checkbox. -->
+<h1>Product Engineer</h1>
+<p class="posting-location">Location: San Francisco, California, United States · Full time</p>
+<form class="ashby-application-form">
+<div class="_fieldEntry_1e3gg_28 ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_name">Name</label><input id="_systemfield_name" name="_systemfield_name" type="text" required></div>
+<div class="_fieldEntry_1e3gg_28 ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="_systemfield_email">Email</label><input id="_systemfield_email" name="_systemfield_email" type="email" required></div>
+<div class="_fieldEntry_1e3gg_28 ashby-application-form-field-entry" data-field-path="790b5934"><label class="_required_f7cvd_91 ashby-application-form-question-title" for="790b5934">Will you now or in the future require Northwind to sponsor an immigration case in order to employ you?</label><div class="_yesno_1e3gg_148 ashby-application-form-input-yesno"><button type="button" class="ashby-application-form-input-yesno-option" aria-pressed="false" data-option="yes">Yes</button><button type="button" class="ashby-application-form-input-yesno-option" aria-pressed="false" data-option="no">No</button><input type="checkbox" class="_input_1svni_78" tabindex="-1" name="790b5934"></div></div>
+<div class="_fieldEntry_1e3gg_28 ashby-application-form-field-entry" data-field-path="a1b2c3d4"><label class="_required_f7cvd_91 ashby-application-form-question-title" for="a1b2c3d4">Are you legally authorized to work in the country where this role is based?</label><div class="_yesno_1e3gg_148 ashby-application-form-input-yesno"><button type="button" class="ashby-application-form-input-yesno-option" aria-pressed="false" data-option="yes">Yes</button><button type="button" class="ashby-application-form-input-yesno-option" aria-pressed="false" data-option="no">No</button><input type="checkbox" class="_input_1svni_78" tabindex="-1" name="a1b2c3d4"></div></div>
+<button type="submit">Submit Application</button>
+</form>
+<script>
+document.querySelectorAll(".ashby-application-form-input-yesno").forEach((g) => {
+  const [yes, no] = g.querySelectorAll("button");
+  const box = g.querySelector("input");
+  const pick = (b) => { yes.setAttribute("aria-pressed", String(b === yes)); no.setAttribute("aria-pressed", String(b === no)); box.checked = b === yes; };
+  yes.addEventListener("click", () => pick(yes));
+  no.addEventListener("click", () => pick(no));
+});
+</script></body></html>

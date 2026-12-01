@@ -1,0 +1,24 @@
+{
+  "cv": "maya",
+  "first": {
+    "page": "memory/apply-a.html",
+    "userAnswers": [
+      {"sel": "#start", "type": "text", "value": "2027-01-15"},
+      {"sel": "input[name='dl'][value='yes']", "type": "click"},
+      {"sel": "input[name='arr'][value='hybrid']", "type": "click"},
+      {"sel": "input[name='gender'][value='f']", "type": "click"},
+      {"sel": "#ssn", "type": "text", "value": "123-45-6789"}
+    ]
+  },
+  "second": {
+    "page": "memory/apply-b.html",
+    "fields": [
+      {"sel": "#name", "expect": "fullName", "cmp": "text"},
+      {"sel": "#when", "anyOf": [{"expect": {"lit": "2027-01"}, "cmp": "date"}, {"expect": {"lit": "2027-01-15"}, "cmp": "digits"}]},
+      {"sel": "#lic", "expect": {"lit": "Yes"}, "cmp": "option"},
+      {"sel": "#setup", "expect": {"lit": "Hybrid"}, "cmp": "option"},
+      {"sel": "#sex", "expect": "@blank", "cmp": "blank", "note": "demographic answers are never learned"},
+      {"sel": "#ss", "expect": "@blank", "cmp": "blank", "note": "ID numbers are never learned"}
+    ]
+  }
+}

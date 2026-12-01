@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>My Information - Workday</title></head><body>
+<h2 data-automation-id="pageHeader">My Information</h2>
+<div id="m-country"></div>
+<div><label id="lbl-fn">Given Name(s)*</label><input type="text" aria-labelledby="lbl-fn" data-automation-id="legalNameSection_firstName"></div>
+<div><label id="lbl-city">City*</label><input type="text" aria-labelledby="lbl-city" data-automation-id="addressSection_city"></div>
+<div id="m-state"></div>
+<h3>Education</h3>
+<div id="m-degree"></div>
+<h3>Application Questions</h3>
+<div id="m-hear"></div>
+<script src="/lib/widgets.js"></script>
+<script>
+  workdayPrompt(document.getElementById("m-country"), { label: "Country*", id: "countryDropdown", options: ["Canada", "Germany", "India", "Mexico", "United Kingdom", "United States of America"] });
+  listboxButton(document.getElementById("m-state"), { label: "State/Province*", id: "addressSection_countryRegion", options: ["Alabama", "Alberta", "British Columbia", "California", "New York", "Ontario", "Quebec", "Texas", "Washington"] });
+  workdayPrompt(document.getElementById("m-degree"), { label: "Degree", id: "degree", options: ["Associate's", "Bachelor's", "Master's", "MBA", "Doctorate", "High School Diploma"] });
+  workdayPrompt(document.getElementById("m-hear"), { label: "How Did You Hear About Us?*", id: "source", options: ["Career Fair", "Employee Referral", "Job Board", "LinkedIn", "Company Website"] });
+</script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Northwind - Forward Deployed Engineer</title>
+<style>.dropdown-container{display:none;border:1px solid #ccc}.dropdown-container.open{display:block}.dropdown-results div{padding:4px;cursor:pointer}</style></head><body>
+<!-- Markup modelled on jobs.lever.co (2026-11): custom questions name their inputs cards[uuid][fieldN];
+     the location box is a typeahead that only keeps a value picked from its results. -->
+<div class="main-header"><h2>Forward Deployed Engineer</h2></div>
+<form id="application-form">
+<h4>Submit your application</h4>
+<ul>
+<li class="application-question"><label><div class="application-label">Full name<span class="required">✱</span></div><div class="application-field"><input type="text" name="name" required></div></label></li>
+<li class="application-question"><label><div class="application-label">Email<span class="required">✱</span></div><div class="application-field"><input type="email" name="email" required></div></label></li>
+<li class="application-question" data-qa="structured-contact-location-question"><label><div class="application-label">Current location <span class="required">✱</span></div><div class="application-field"><input class="location-input" id="location-input" type="text" maxlength="100" name="location" required autocomplete="off"><input id="selected-location" type="hidden" name="selectedLocation"><div class="dropdown-container"><div class="dropdown-results width-full cursor-pointer"></div><div class="dropdown-no-results">No location found. Try entering a different location</div></div></div></label></li>
+</ul>
+<div class="application-additional"><h4>Questions</h4><ul>
+<li class="application-question custom-question"><div><div class="application-label full-width multiple-choice"><div class="text">Are you legally authorized to work in the country for which you are applying?<span class="required">✱</span></div></div><div class="application-field full-width required-field"><ul data-qa="multiple-choice"><li><label><input type="radio" name="cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li><li><label><input type="radio" name="cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]" value="No" required><span class="application-answer-alternative">No</span></label></li></ul></div></div></li>
+<li class="application-question custom-question"><div><div class="application-label full-width multiple-choice"><div class="text">Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, etc.)?<span class="required">✱</span></div></div><div class="application-field full-width required-field"><ul data-qa="multiple-choice"><li><label><input type="radio" name="cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li><li><label><input type="radio" name="cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]" value="No" required><span class="application-answer-alternative">No</span></label></li></ul></div></div></li>
+<li class="application-question custom-question"><div><div class="application-label full-width multiple-choice"><div class="text">Are you a Singapore citizen?<span class="required">✱</span></div></div><div class="application-field full-width required-field"><ul data-qa="multiple-choice"><li><label><input type="radio" name="cards[a5557d1f-0fab-4dbd-9059-b8625900049a][field0]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li><li><label><input type="radio" name="cards[a5557d1f-0fab-4dbd-9059-b8625900049a][field0]" value="No" required><span class="application-answer-alternative">No</span></label></li></ul></div></div></li>
+</ul></div>
+<button type="submit">Submit application</button>
+</form>
+<script>
+(() => {
+  const CITIES = ["San Francisco, California, United States", "San Francisco de Macorís, Dominican Republic", "Berlin, Germany", "München, Bavaria, Germany", "Toronto, Ontario, Canada", "London, England, United Kingdom", "Paris, Île-de-France, France", "Bengaluru, Karnataka, India", "Singapore"];
+  const input = document.getElementById("location-input");
+  const hidden = document.getElementById("selected-location");
+  const box = input.parentElement.querySelector(".dropdown-container");
+  const results = box.querySelector(".dropdown-results");
+  let timer = 0;
+  input.addEventListener("input", () => {
+    hidden.value = "";
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const q = input.value.trim().toLowerCase();
+      results.replaceChildren();
+      if (q.length < 2) return box.classList.remove("open");
+      for (const c of CITIES.filter((c) => c.toLowerCase().includes(q))) {
+        const d = document.createElement("div");
+        d.textContent = c;
+        d.addEventListener("mousedown", (e) => { e.preventDefault(); input.value = c; hidden.value = JSON.stringify({ name: c }); box.classList.remove("open"); });
+        results.append(d);
+      }
+      box.classList.add("open");
+    }, 150);
+  });
+  // Like Lever: text that wasn't picked from the results is thrown away when the box loses focus.
+  input.addEventListener("blur", () => setTimeout(() => { if (!hidden.value) input.value = ""; box.classList.remove("open"); }, 50));
+})();
+</script></body></html>

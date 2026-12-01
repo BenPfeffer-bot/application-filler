@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Apply - Northbeam (Greenhouse)</title></head><body>
+<h1>Data Platform Engineer</h1><p>Northbeam · Remote</p>
+<form id="app">
+  <div><label for="first_name">First Name *</label><input id="first_name" name="first_name"></div>
+  <div><label for="email">Email *</label><input id="email" name="email" type="email"></div>
+  <div id="m-country"></div>
+  <div id="m-auth"></div>
+  <div id="m-degree"></div>
+  <div id="m-hear"></div>
+</form>
+<script src="/lib/widgets.js"></script>
+<script>
+  reactSelect(document.getElementById("m-country"), { label: "Country *", name: "country", options: ["Canada", "France", "Germany", "India", "Mexico", "United Kingdom", "United States", "United States Minor Outlying Islands"] });
+  reactSelect(document.getElementById("m-auth"), { label: "Are you legally authorized to work in the United States? *", name: "authorized", options: ["Yes", "No"] });
+  reactSelect(document.getElementById("m-degree"), { label: "Highest degree completed", name: "degree", portal: true, options: ["High School", "Associate's Degree", "Bachelor's Degree", "Master's Degree", "Doctorate", "Other"] });
+  reactSelect(document.getElementById("m-hear"), { label: "How did you hear about this job?", name: "source", options: ["LinkedIn", "Indeed", "Company website", "Referral", "Other"] });
+</script></body></html>

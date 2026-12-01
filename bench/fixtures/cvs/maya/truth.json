@@ -1,0 +1,46 @@
+{
+  "id": "maya",
+  "file": "Maya_Okonkwo-Reyes_CV.pdf",
+  "template": "two-column",
+  "firstName": "Maya",
+  "lastName": "Okonkwo-Reyes",
+  "fullName": "Maya Okonkwo-Reyes",
+  "email": "maya.okonkwo.reyes@example.com",
+  "phone": "+1 (415) 555-0132",
+  "phoneNational": "(415) 555-0132",
+  "phoneCountryCode": "+1",
+  "city": "San Francisco",
+  "region": "California",
+  "regionCode": "CA",
+  "postalCode": null,
+  "country": "United States",
+  "linkedin": "https://www.linkedin.com/in/maya-okonkwo-reyes",
+  "github": "https://github.com/mokreyes",
+  "website": "https://mayareyes.dev",
+  "headline": "Senior Backend Engineer",
+  "yearsExperience": 8,
+  "summary": "Backend engineer with eight years of experience building high-volume payment and logistics systems in Go and Python.",
+  "experience": [
+    {"title": "Senior Backend Engineer", "company": "Lumenfold", "location": "San Francisco, CA", "start": "2021-04", "end": null, "current": true,
+     "description": "Lead a team of four engineers building the payments ledger service in Go and PostgreSQL. Cut settlement latency by 60% and designed the idempotent event pipeline that processes 40 million transactions per day."},
+    {"title": "Backend Engineer", "company": "Parcelwise", "location": "Oakland, CA", "start": "2018-07", "end": "2021-03", "current": false,
+     "description": "Built shipment tracking APIs in Python and Django, migrated monolith batch jobs to Kafka consumers, and owned on-call for the routing platform."},
+    {"title": "Software Engineer Intern", "company": "Cobalt Robotics", "location": "San Mateo, CA", "start": "2017-06", "end": "2017-09", "current": false,
+     "description": "Wrote telemetry ingestion tooling for the robot fleet in Python."}
+  ],
+  "education": [
+    {"school": "University of California, Berkeley", "degree": "M.S. Computer Science", "degreeLevel": "Master", "field": "Computer Science", "start": "2016", "end": "2018", "gpa": null},
+    {"school": "The University of Texas at Austin", "degree": "B.S. Computer Engineering", "degreeLevel": "Bachelor", "field": "Computer Engineering", "start": "2012", "end": "2016", "gpa": "3.8"}
+  ],
+  "skills": ["Go", "Python", "PostgreSQL", "Kafka", "Kubernetes", "gRPC", "Terraform"],
+  "languages": [{"language": "English", "level": "Native"}, {"language": "Spanish", "level": "Professional working proficiency"}],
+  "certifications": [],
+  "facts": {"authorized": "Yes", "sponsorship": "No", "relocate": "No", "salary": "185000", "notice": "2 weeks"},
+  "extras": [
+    {"label": "Legally authorized to work in the United States", "value": "Yes (US citizen)"},
+    {"label": "Requires visa sponsorship", "value": "No"},
+    {"label": "Willing to relocate", "value": "No"},
+    {"label": "Salary expectation", "value": "185000 USD per year"},
+    {"label": "Notice period", "value": "2 weeks"}
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Application</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  ul[role="listbox"] { border: 1px solid #999; }
+</style></head><body>
+<h1>Application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script src="/lib/orders.js"></script>
+<script>
+  // Order (e) of a review: a location box whose suggestions always hold a fixed row
+  // ("Use my location"); the results of its query come 3.5 s late, after the Fill stopped waiting.
+  // Text boxes with suggestions are filled after every dropdown, so the next one to wait is the
+  // next location box: both sit in one parent, as in a flat form, and the second one's own results
+  // take 3 s. The first one's late results hold the second one's answer, so they could give it.
+  const c = window.choices;
+  const o = window.orders;
+  c.page(c.ariaCombo, {
+    special() {
+      const into = document.createElement("div");
+      into.className = "row";
+      document.getElementById("form").append(into);
+      const late = ["London, United Kingdom", "Lisbon, Portugal"];
+      o.locationBox({ into, label: "Current location", want: "Paris, France", fixed: "Use my location", results: late, resultsMs: 3500, cases: ["typeahead with a fixed row, late results"] });
+      o.locationBox({ into, label: "Preferred office", want: "London, United Kingdom", results: ["London, Ontario, Canada", "London, United Kingdom"], resultsMs: 3000, cases: ["own results take 3 s", "shares its parent with another box"] });
+    },
+  });
+</script></body></html>

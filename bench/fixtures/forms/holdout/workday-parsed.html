@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Apply - Workday</title></head><body>
+<!-- After "Autofill with Resume": Workday's parser has pre-filled the experience step, badly. -->
+<nav data-automation-id="progressBar"><ul>
+  <li data-automation-id="progressBarCompletedStep">Autofill with Resume</li>
+  <li data-automation-id="progressBarCompletedStep">My Information</li>
+  <li data-automation-id="progressBarActiveStep">My Experience</li>
+  <li data-automation-id="progressBarInactiveStep">Application Questions</li>
+  <li data-automation-id="progressBarInactiveStep">Review</li>
+</ul></nav>
+<main>
+<section class="sec" aria-label="Work Experience">
+  <div class="sec-head"><h3>Work Experience</h3></div>
+  <div class="list" id="jobs"></div>
+  <div class="actions"><button type="button" id="job-add" aria-label="Add Work Experience">Add Another</button></div>
+</section>
+
+<section class="sec" aria-label="Education">
+  <div class="sec-head"><h3>Education</h3></div>
+  <div class="list" id="schools"></div>
+  <div class="actions"><button type="button" id="school-add" aria-label="Add Education">Add Another</button></div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h3>Websites</h3></div>
+  <div><label for="li">LinkedIn</label><input id="li" type="url" value="https://www.linkedin.com/in/kept-as-typed"></div>
+</section>
+</main>
+<input type="hidden" id="nav-state" value="">
+<button type="button" id="next" data-automation-id="bottom-navigation-next-button">Save and Continue</button>
+
+<script>
+  const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  let jobs = 0, schools = 0;
+  function addJob(pre = {}) {
+    const i = ++jobs;
+    const b = el(`
+      <div class="job" id="job-${i}">
+        <h4>Work Experience ${i}</h4>
+        <div><label for="t-${i}">Job Title *</label><input id="t-${i}" class="title" type="text"></div>
+        <div><label for="c-${i}">Company *</label><input id="c-${i}" class="company" type="text"></div>
+        <div><label><input id="cur-${i}" class="current" type="checkbox"> I currently work here</label></div>
+        <div><label for="f-${i}">From *</label><input id="f-${i}" class="from" type="text" placeholder="MM/YYYY"></div>
+        <div><label for="u-${i}">To</label><input id="u-${i}" class="to" type="text" placeholder="MM/YYYY"></div>
+      </div>`);
+    for (const [k, v] of Object.entries(pre)) b.querySelector("." + k).value = v;
+    document.getElementById("jobs").append(b);
+  }
+  function addSchool(pre = {}) {
+    const i = ++schools;
+    const b = el(`
+      <div class="school" id="school-${i}">
+        <h4>Education ${i}</h4>
+        <div><label for="s-${i}">School or University *</label><input id="s-${i}" class="name" type="text"></div>
+        <div><label for="d-${i}">Degree *</label><select id="d-${i}" class="degree"><option value="">Select One</option><option>High School</option><option>Associate</option><option>Bachelor</option><option>Master</option><option>Doctorate</option><option>Other</option></select></div>
+        <div><label for="fs-${i}">Field of Study</label><input id="fs-${i}" class="field" type="text"></div>
+      </div>`);
+    for (const [k, v] of Object.entries(pre)) b.querySelector("." + k).value = v;
+    document.getElementById("schools").append(b);
+  }
+  // Typical parser mistakes: a section heading taken for the employer, skills merged into the
+  // title, dates from the wrong role, a coursework line taken for the school.
+  addJob({ title: "Skills: SQL, Python, Excel", company: "Curriculum Vitae", from: "01/2010" });
+  addJob({ title: "Analyst", company: "References available on request", from: "06/2008", to: "12/2009" });
+  addSchool({ name: "Relevant Coursework", degree: "Other" });
+  document.getElementById("job-add").addEventListener("click", () => setTimeout(addJob, 200));
+  document.getElementById("school-add").addEventListener("click", () => setTimeout(addSchool, 200));
+  document.getElementById("next").addEventListener("click", () => { document.getElementById("nav-state").value = "clicked"; });
+</script></body></html>

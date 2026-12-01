@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Job Application for Data Engineer at Northwind</title>
+<style>.select__menu{border:1px solid #ccc}.select__multi-value{display:inline-block;background:#eee;margin:2px;padding:0 4px}</style></head><body>
+<!-- Markup modelled on job-boards.greenhouse.io react-select (2026-11): a multi-select keeps each choice as a chip;
+     before anything is chosen, only the question says it takes several answers. -->
+<h1>Data Engineer</h1>
+<form id="application-form">
+<div class="field-wrapper"><label for="first_name">First Name<span>*</span></label><input id="first_name" type="text"></div>
+<div class="select__container select__container--outside-label"><label id="question_1-label" for="question_1" class="label select__label">Which languages do you speak fluently? (Select all that apply)<span aria-hidden="true">*</span></label>
+<div class="select-shell"><div class="select__control"><div class="select__value-container"><div class="select__placeholder">Select...</div>
+<div class="select__input-container"><input class="select__input" id="question_1" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-labelledby="question_1-label" autocomplete="off" value=""></div></div></div></div>
+<input type="hidden" name="question_1" id="question_1-value" value=""></div>
+</form>
+<script>
+(() => {
+  const LANGS = ["Arabic", "Cantonese", "Dutch", "English", "French", "German", "Hindi", "Italian", "Japanese", "Mandarin", "Portuguese", "Spanish", "Tamil"];
+  const input = document.getElementById("question_1");
+  const control = input.closest(".select__control");
+  const values = input.closest(".select__value-container");
+  const placeholder = values.querySelector(".select__placeholder");
+  const hidden = document.getElementById("question_1-value");
+  const chosen = [];
+  let menu = null;
+  const render = () => {
+    values.querySelectorAll(".select__multi-value").forEach((c) => c.remove());
+    for (const v of chosen) {
+      const chip = document.createElement("div");
+      chip.className = "select__multi-value";
+      chip.innerHTML = '<div class="select__multi-value__label"></div><div role="button" aria-label="Remove">×</div>';
+      chip.firstChild.textContent = v;
+      values.insertBefore(chip, values.querySelector(".select__input-container"));
+    }
+    placeholder.style.display = chosen.length ? "none" : "";
+    hidden.value = chosen.join(", ");
+  };
+  const closeMenu = () => { menu?.remove(); menu = null; input.setAttribute("aria-expanded", "false"); };
+  const openMenu = () => {
+    closeMenu();
+    menu = document.createElement("div");
+    menu.className = "select__menu";
+    menu.id = "react-select-question_1-listbox";
+    menu.setAttribute("role", "listbox");
+    const q = input.value.trim().toLowerCase();
+    LANGS.filter((l) => !chosen.includes(l) && l.toLowerCase().includes(q)).forEach((l, i) => {
+      const o = document.createElement("div");
+      o.setAttribute("role", "option");
+      o.id = "react-select-question_1-option-" + i;
+      o.textContent = l;
+      o.addEventListener("click", () => { chosen.push(l); input.value = ""; render(); closeMenu(); });
+      menu.append(o);
+    });
+    control.after(menu);
+    input.setAttribute("aria-expanded", "true");
+  };
+  control.addEventListener("mousedown", () => openMenu());
+  input.addEventListener("input", () => openMenu());
+  input.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+})();
+</script></body></html>

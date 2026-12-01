@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Job application</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  .select__control { border: 1px solid #999; display: flex; } .select__value-container { flex: 1; }
+  .select__menu { position: absolute; background: #fff; border: 1px solid #999; }
+</style></head><body>
+<h1>Apply for this job</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script>
+  const c = window.choices;
+  c.page(c.reactSelect, {
+    each: (i) => ({ named: i % 2 === 0, portal: i % 3 === 0 }),
+    special() {
+      c.reactSelect({ label: "Country", options: ["Norway", "United States Minor Outlying Islands", "United Kingdom", "United States of America"], want: "United States", accept: ["United States of America"], cases: ["near-identical options"] });
+    },
+  });
+</script></body></html>

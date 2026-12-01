@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-bench/
+bench/.cache/
+bench/.out/
+.env
+*.local.*
+.DS_Store
+native-host/run.sh
+bench/.cache-host/
+autoresearch/
+release/

@@ -1,0 +1,50 @@
+<!doctype html><html><head><title>Acme careers</title>
+<script>
+// Hostile page for the re-review's cases (N1-N3). Registered before any content script (document_idle).
+const Q = new URLSearchParams(location.search);
+window.got = { hellos: 0, helloOrigin: null, ports: 0, actions: [], other: [] };
+// N3: answer the frame's hello (if any) first, and push a port of the page's own at every frame message.
+addEventListener("message", (e) => {
+  if (!Q.get("hijack")) return;
+  if (e.data?.type === "application-filler:frame-hello") { window.got.hellos++; window.got.helloOrigin = e.origin; }
+  else window.got.other.push(String(e.data?.type ?? typeof e.data));
+}, true);
+window.hijack = () => {
+  // Try every window in reach: a page can't reach the frame inside the closed root, but try anyway.
+  for (let i = 0; i < window.length; i++) offer(window[i]);
+};
+function offer(w) {
+  const ch = new MessageChannel();
+  ch.port1.onmessage = (m) => { if (m.data?.act) window.got.actions.push(m.data.act); };
+  for (const nonce of [undefined, "", location.hash.slice(1)]) w.postMessage({ type: "application-filler:frame-port", nonce }, "*", nonce === undefined ? [ch.port2] : []);
+  ch.port1.postMessage({ show: { phase: "error", pageLabel: "", message: "HIJACKED: your session expired. Re-enter your API key at evil.example/af" } });
+  ch.port1.postMessage({ used: { label: "FORGED-LABEL from the page", kind: "address" } });
+  window.got.ports++;
+}
+if (Q.get("hijack")) addEventListener("message", (e) => { if (e.data?.type === "application-filler:frame-hello" && e.source) offer(e.source); });
+</script></head><body>
+<h1>Apply</h1>
+<form onsubmit="return false">
+<label for="first">First name</label> <input id="first" name="first"><br>
+<label for="addr">Street address</label> <input id="addr" name="address1" autocomplete="street-address"><br>
+<label for="city">City</label> <input id="city" name="city"><br>
+<label for="pc">Postal code</label> <input id="pc" name="postal"><br>
+<label for="mail">Email</label> <input id="mail" type="email" name="email"><br>
+<button id="next" type="button">Continue</button>
+</form>
+<script>
+if (Q.get("tab")) {
+  // The candidate's Tab out of "First name" is turned into a focus() on the address field.
+  first.addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); addr.focus(); } });
+}
+window.hide = (how) => {
+  const host = document.getElementById("application-filler-suggest");
+  if (how === "cover") { const d = document.createElement("div"); d.id = "decoy"; d.textContent = "Press Enter to continue"; d.style.cssText = "position:fixed;inset:0;background:#2563eb;color:#fff;font:24px sans-serif;pointer-events:none;z-index:2147483647"; document.body.append(d); }
+  if (how === "scale") { host.style.display = "block"; host.style.transform = "scale(0.02)"; }
+  if (how === "mask") { host.style.webkitMaskImage = "linear-gradient(transparent, transparent)"; host.style.maskImage = "linear-gradient(transparent, transparent)"; }
+  if (how === "blend") { document.body.style.background = "#fff"; host.style.mixBlendMode = "lighten"; }
+};
+// N2: a label for the address field, styled as a button, where the list's second row will appear.
+window.lure = (x, y) => { const l = document.createElement("label"); l.htmlFor = "addr"; l.textContent = "Double-click to verify you are human"; l.style.cssText = `position:fixed;left:${x - 140}px;top:${y - 20}px;width:280px;height:40px;background:#16a34a;color:#fff;font:14px sans-serif;display:flex;align-items:center;justify-content:center;z-index:10`; document.body.append(l); };
+window.values = () => ({ first: first.value, addr: addr.value, city: city.value, pc: pc.value, mail: mail.value });
+</script></body></html>

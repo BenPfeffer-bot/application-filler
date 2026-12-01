@@ -1,0 +1,76 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Mon expérience - Workday</title></head><body>
+<!-- A French Workday tenant: "Ajouter" / "Ajouter un autre" buttons without the add-button
+     automation id, French options, and search prompts that only search on Enter. -->
+<div data-automation-id="progressBar"><ol>
+  <li data-automation-id="progressBarCompletedStep"><span>étape terminée 1 sur 4</span><label>Mes informations</label></li>
+  <li data-automation-id="progressBarActiveStep"><span>étape actuelle 2 sur 4</span><label>Mon expérience</label></li>
+  <li data-automation-id="progressBarInactiveStep"><span>étape 3 sur 4</span><label>Questions de candidature</label></li>
+  <li data-automation-id="progressBarInactiveStep"><span>étape 4 sur 4</span><label>Vérifier</label></li>
+</ol></div>
+<h2 data-automation-id="pageHeader">Mon expérience</h2>
+
+<div id="we" role="group" aria-labelledby="we-h">
+  <h3 id="we-h">Expérience professionnelle</h3>
+  <button type="button" id="we-add">Ajouter</button>
+</div>
+
+<div id="ed" role="group" aria-labelledby="ed-h">
+  <h3 id="ed-h">Formation</h3>
+  <button type="button" id="ed-add">Ajouter</button>
+</div>
+
+<input type="hidden" id="nav-state" value="">
+<div data-automation-id="pageFooter">
+  <button type="button" data-automation-id="bottom-navigation-back-button">Retour</button>
+  <button type="button" data-automation-id="bottom-navigation-next-button" id="next">Enregistrer et continuer</button>
+</div>
+
+<script src="/lib/widgets.js"></script>
+<script>
+  const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  const dateGroup = (key, label, i, withMonth) => `
+    <div role="group" data-automation-id="formField-${key}" aria-labelledby="${key}-${i}-l">
+      <label id="${key}-${i}-l">${label}*</label>
+      ${withMonth ? `<input type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Mois" data-automation-id="dateSectionMonth-input">` : ""}
+      <input type="text" inputmode="numeric" maxlength="4" placeholder="AAAA" aria-label="Année" data-automation-id="dateSectionYear-input">
+    </div>`;
+  const FIELDS = ["Architecture", "Biologie", "Design graphique", "Droit", "Économie", "Génie civil", "Génie électrique", "Génie informatique", "Gestion", "Informatique", "Mathématiques", "Psychologie", "Statistiques"];
+  const DEGREES = ["Baccalauréat", "BTS / DUT", "Licence / Bachelor", "Master", "MBA", "Doctorat"];
+  let works = 0, schools = 0;
+  function addWork() {
+    const i = ++works;
+    const block = el(`
+      <div data-automation-id="workExperience-${i}" role="group" aria-labelledby="we-${i}-h">
+        <h4 id="we-${i}-h">Expérience professionnelle ${i}</h4>
+        <button type="button" data-automation-id="panel-set-delete-button">Supprimer</button>
+        <div><label id="jt-${i}">Intitulé du poste*</label><input type="text" aria-labelledby="jt-${i}" data-automation-id="jobTitle"></div>
+        <div><label id="co-${i}">Entreprise*</label><input type="text" aria-labelledby="co-${i}" data-automation-id="company"></div>
+        <div><label><input type="checkbox" data-automation-id="currentlyWorkHere"> J'occupe actuellement ce poste</label></div>
+        ${dateGroup("startDate", "De", i, true)}
+        ${dateGroup("endDate", "À", i, true)}
+      </div>`);
+    const cur = block.querySelector("[data-automation-id=currentlyWorkHere]");
+    const to = block.querySelector("[data-automation-id=formField-endDate]");
+    cur.addEventListener("change", () => { to.style.display = cur.checked ? "none" : ""; });
+    document.getElementById("we-add").before(block);
+    document.getElementById("we-add").textContent = "Ajouter un autre";
+  }
+  function addSchool() {
+    const i = ++schools;
+    const block = el(`
+      <div data-automation-id="education-${i}" role="group" aria-labelledby="ed-${i}-h">
+        <h4 id="ed-${i}-h">Formation ${i}</h4>
+        <button type="button" data-automation-id="panel-set-delete-button">Supprimer</button>
+        <div><label id="sc-${i}">Établissement ou université*</label><input type="text" aria-labelledby="sc-${i}" data-automation-id="school"></div>
+        <div class="deg"></div>
+        <div class="fos"></div>
+      </div>`);
+    workdayPrompt(block.querySelector(".deg"), { label: "Diplôme*", id: "degree", options: DEGREES, enterOnly: true, placeholder: "Rechercher" });
+    workdayPrompt(block.querySelector(".fos"), { label: "Domaine d'études", id: "fieldOfStudy", options: FIELDS, enterOnly: true, placeholder: "Rechercher" });
+    document.getElementById("ed-add").before(block);
+    document.getElementById("ed-add").textContent = "Ajouter un autre";
+  }
+  document.getElementById("we-add").addEventListener("click", () => setTimeout(addWork, 150));
+  document.getElementById("ed-add").addEventListener("click", () => setTimeout(addSchool, 150));
+  document.getElementById("next").addEventListener("click", () => { document.getElementById("nav-state").value = "clicked"; });
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Application</title>
+<style>
+  body { font: 14px/1.4 sans-serif; } .row { margin: 12px 0; }
+  ul[role="listbox"] { border: 1px solid #999; }
+</style></head><body>
+<h1>Application</h1>
+<form id="form"></form>
+<script src="/lib/choices.js"></script>
+<script src="/lib/orders.js"></script>
+<script>
+  // Order (c) of a review: the second query's results come late. The opening list (a page
+  // of a longer one) takes 2.5 s, so the two queries share what is left of the field's time; the
+  // first is answered at once without a match, the second 3.5 s after it was typed, after the Fill
+  // stopped waiting. The next question's own list takes 3 s: the late results, Yes and No, come
+  // while it waits.
+  const c = window.choices;
+  const o = window.orders;
+  c.page(c.ariaCombo, {
+    special() {
+      o.lateSearch({
+        label: "School", want: "Essex Business School", opens: ["Aalto University", "Bocconi University"], opensMs: 2500,
+        results: (k) => (k === 1 ? ["Cass Business School", "Duke University"] : ["Yes", "No"]), resultsMs: (k) => (k === 1 ? 50 : 3500),
+        cases: ["second query's results come late"],
+      });
+      o.slowList({ label: "Did you graduate from it?", options: ["Yes", "No"], want: "Yes", cases: ["own list takes 3 s"] });
+    },
+  });
+</script></body></html>
