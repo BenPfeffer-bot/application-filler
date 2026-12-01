@@ -1,0 +1,14 @@
+{
+  "firstName": "Ada",
+  "lastName": "Moreno",
+  "fullName": "Ada Moreno",
+  "headline": "Data Analyst",
+  "email": "ada.moreno@example.com",
+  "phone": "+1 555 0100",
+  "location": { "addressLine": "1 Example Street", "city": "Springfield", "region": "Oregon", "postalCode": "97000", "country": "United States" },
+  "links": { "linkedin": "https://www.linkedin.com/in/example", "github": null, "portfolio": null, "other": [] },
+  "summary": "Fictional test profile for reviewers. Not a real person.",
+  "experience": [{ "title": "Data Analyst", "company": "Example Corp", "location": "Springfield, OR", "startDate": "2021-03", "endDate": null, "current": true, "description": "Built SQL reports and dashboards." }],
+  "education": [{ "school": "Example University", "degree": "BSc", "field": "Statistics", "startDate": "2016-09", "endDate": "2020-06" }],
+  "skills": ["SQL", "Python", "Excel"]
+}
