@@ -24,19 +24,19 @@
   },
   "type": "module",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.12.0",
-    "mammoth": "^1.13.0",
+    "@anthropic-ai/sdk": "^1.18.0",
+    "mammoth": "^1.13.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/chrome": "^0.3.7",
-    "@types/node": "^26.6.6",
-    "docx": "^9.16.0",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.11",
+    "docx": "^9.16.2",
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "private": true,
   "license": "MIT"
